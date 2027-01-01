@@ -50,6 +50,16 @@ gallery:
   - { src: ../../assets/shots/coach-glance-volume.png, alt: "Hours per week by sport", text: "**Volume**: hours per week, by sport" }
 needs: [A supported Garmin watch, "A free Intervals.icu account that receives your Garmin data"]
 prompt: "help me set up the daily watch note for my Coach Glance app."
+together:
+  id: voice-notes
+  title: Answer your coach with Voice Notes
+  text: "Coach Glance shows what your coach says. With Voice Notes on the same watch you can answer: hold UP, choose **Talk to coach** and speak."
+  flow:
+    - { pic: "watch:coach-glance-today", label: "You read the note", gives: "menu", text: "In Coach Glance. Then “Talk to coach” in the menu." }
+    - { pic: "watch:voice-notes-recording", label: "You answer", gives: "text", text: "Voice Notes opens and records at once, addressed to your coach." }
+    - { pic: agent, label: "Your coach reads it", gives: "a new note", text: "And can rewrite today’s note." }
+    - { pic: "watch:coach-glance-today", label: "Your watch shows it", text: "Back in Coach Glance." }
+  needs: "For this you need a watch with a microphone and your own Voice Notes server, connected to your coach. Without Voice Notes, the menu entry stays hidden."
 goesWith:
   - { id: coachctl, why: "A coach on your own computer that can write the note every morning." }
   - { id: coaching-mcp, why: "A coach in your chat app that remembers your goals and training." }

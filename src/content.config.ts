@@ -2,6 +2,8 @@ import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 
+const step = z.object({ pic: z.string(), label: z.string(), gives: z.string().optional(), text: z.string().optional(), href: z.url().optional() });
+
 const projects = defineCollection({
   loader: glob({ pattern: '*.md', base: './src/content/projects' }),
   schema: ({ image }) =>
@@ -16,7 +18,9 @@ const projects = defineCollection({
       shape: z.enum(['watch', 'page', 'terminal', 'picture']),
       pic: z.string(), // its picture in lists, see Pic.astro
       shots: z.array(z.object({ src: image(), alt: z.string() })).default([]),
-      flow: z.array(z.object({ pic: z.string(), label: z.string(), gives: z.string().optional(), text: z.string().optional(), href: z.url().optional() })),
+      flow: z.array(step),
+      // A section of its own for the one project this one is made to work with.
+      together: z.object({ id: z.string(), title: z.string(), text: z.string(), flow: z.array(step), needs: z.string() }).optional(),
       // A screen with numbered points; x and y in percent of the picture.
       screens: z.array(z.object({ title: z.string(), src: image(), alt: z.string(), marks: z.array(z.object({ x: z.number(), y: z.number(), text: z.string() })) })).default([]),
       keys: z.array(z.object({ key: z.string(), does: z.string() })).default([]),

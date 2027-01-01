@@ -51,6 +51,15 @@ gallery:
   - { src: ../../assets/shots/voice-notes-archive.png, alt: "The archive with filters", text: "**Archive**: every note and where it went" }
 needs: [A Garmin watch with a microphone and Connect IQ 6.0.3, "A computer that runs Docker and is reachable over HTTPS, for example a Raspberry Pi at home or a small rented server", "An API key for a Whisper service. I use [Scaleway](https://www.scaleway.com/en/generative-apis/): it runs in Paris, 60 minutes are free, then 0.003 € a minute"]
 prompt: "help me run my own voice-notes server and connect the watch app to it. Ask first where I can run Docker and how I publish it over HTTPS."
+together:
+  id: coach-glance
+  title: See your coach’s answer with Coach Glance
+  text: "Voice Notes brings your words to your coach. Coach Glance brings the coach’s note for the day back to the same watch."
+  flow:
+    - { pic: "watch:voice-notes-recording", label: "You tell your coach", gives: "text", text: "Say “Coach” first, or start from “Talk to coach” in Coach Glance." }
+    - { pic: agent, label: "Your coach reads it", gives: "a note", text: "With your training in view." }
+    - { pic: "watch:coach-glance-today", label: "Your watch shows it", text: "In Coach Glance: the least, the plan and the most for today." }
+  needs: "For this you need a coach that reads your notes and writes to your Intervals.icu calendar, for example coachctl or coaching-mcp."
 goesWith:
   - { id: coach-glance, why: "“Talk to coach” opens the recorder with the note already addressed to your coach." }
   - { id: coachctl, why: "Notes land as files in a folder your coding agent reads." }

@@ -30,7 +30,7 @@ const all = Object.fromEntries((await allProjects()).map((p) => [p.id, p.data]))
           {d.store && <a class="button" href={d.store}>Get it in the Connect IQ Store</a>}
           <a class:list={['button', d.store && 'plain']} href={d.repo}>Source on GitHub</a>
         </div>
-        {d.settings.length > 0 && <p class="jump"><a href="#screen">What you see</a><a href="#settings">Settings</a><a href="#setup">Set it up</a></p>}
+        {d.settings.length > 0 && <p class="jump"><a href="#screen">What you see</a>{d.together && <a href="#together">With {all[d.together.id].name}</a>}<a href="#settings">Settings</a><a href="#setup">Set it up</a></p>}
       </div>
       {d.shape === 'watch' && <div class="faces">{d.shots.map((s) => <Watch src={s.src} alt={s.alt} eager />)}</div>}
       {d.shape === 'page' && <Image class="shot" src={d.shots[0].src} alt={d.shots[0].alt} width={1100} loading="eager" />}
@@ -56,6 +56,13 @@ Today: Sat 2026-10-17, 09:30 (Europe/Berlin)
     {d.gallery.length > 0 && <section><h2>{d.screens.length > 0 ? 'More screens' : 'Pictures'}</h2><div class="gallery">{d.gallery.map((s) => <figure>{s.src.width === s.src.height ? <Watch src={s.src} alt={s.alt} /> : <Image src={s.src} alt={s.alt} width={640} />}<figcaption set:html={rich(s.text)} /></figure>)}</div></section>}
 
     {d.keys.length > 0 && <section><h2>Buttons</h2><dl class="keys">{d.keys.map((k) => <div><dt>{k.key}</dt><dd>{k.does}</dd></div>)}</dl></section>}
+
+    {d.together && <section id="together">
+      <h2>{d.together.title}</h2><p class="lede" set:html={rich(d.together.text)} />
+      <Flow steps={d.together.flow} />
+      <p class="extra">{d.together.needs}</p>
+      <a class="button" href={`/projects/${d.together.id}/`}>See {all[d.together.id].name}</a>
+    </section>}
 
     {d.settings.length > 0 && <section id="settings">
       <h2>Settings</h2><p class="lede">{d.where}</p>
@@ -94,6 +101,7 @@ Today: Sat 2026-10-17, 09:30 (Europe/Berlin)
   .keys { margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 18px 32px; }
   .keys div { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 16px; align-items: center; line-height: 1.4; }
   dt { background: var(--night); color: #fff; border-radius: 12px; min-height: 52px; padding: 6px 8px; display: grid; place-items: center; text-align: center; font-weight: 660; font-size: 0.9rem; line-height: 1.2; } dd { margin: 0; }
+  #together .lede { margin-bottom: 30px; } .extra { color: var(--soft); margin: 30px 0 20px; max-width: 62ch; }
   .settings { margin-top: 20px; }
   .setting { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 10px clamp(20px, 4vw, 56px); padding-block: 28px; border-top: 1px solid var(--line); }
   .std { color: var(--soft); margin-top: 6px; } .std b { color: var(--ink); font-weight: 640; }
