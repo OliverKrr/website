@@ -38,7 +38,7 @@ where: "On the watch under MENU, or in the Garmin Connect app. A running session
 settings:
   - { name: "Heat and cool-down target", default: "12 and 15 minutes", text: "How long a phase should last. The ring and the countdown run to this time; nothing switches by itself.", figure: phases }
   - { name: "Alert at the end of a phase", default: "heat on, cool-down off", text: "Three short taps when the target is reached. Off: that phase has no target and shows the elapsed time." }
-  - { name: "Watch temperature", default: "42 and 44 °C", text: "At the first value two long buzzes: cover the watch with your hand. At the second long, short, long: leave. Garmin rates the watch up to 45 °C. 0 turns a warning off.", figure: temperature }
+  - { name: "Watch temperature", default: "42 and 44 °C", text: "At the first value two long buzzes: cover the watch with your hand. At the second long, short, long: leave. The defaults fit watches rated up to 45 °C, such as the fēnix 9; yours may differ. 0 turns a warning off.", figure: temperature }
   - { name: "Heart rate alert", default: "off", text: "Warns when your heart rate reaches this value. 0 is off." }
   - { name: "Screen during heat and rest", default: "Dim, 30 %", text: "How bright the screen is between button presses, set for each phase. Dim saves battery and keeps a dark sauna dark. A button, a touch or an alert brings full brightness for 10 seconds.", figure: dim }
   - { name: "Alerts", default: "vibration and light", text: "How the watch calls you: vibration, beep and screen light, each on or off." }
@@ -60,4 +60,6 @@ prompt: "explain how to run a session with Sauna Cockpit on my watch and which a
 
 ## Mind the heat
 
-Garmin rates its watches for -20 to 45 °C, and a sauna is far hotter. Wearing the watch there is at your own risk and may void the warranty; Garmin's own advice is to leave it outside. The temperature alerts protect the watch. They are not a sauna thermometer.
+How much heat a watch may take depends on the model: up to 45 °C for the [fēnix 9](https://www8.garmin.com/manuals/webhelp/GUID-708A8F4D-9A78-49CF-9528-DE109BBCC472/EN-US/GUID-253A367D-45BE-4ACD-B939-7DC713DE41F8.html), up to 60 °C for the [Forerunner 970](https://www8.garmin.com/manuals/webhelp/GUID-025D75CF-3445-49E1-8D81-1AA74AB4E00F/EN-US/GUID-DEC2B782-96E8-4287-8C8A-5907CC9D3B35.html). Look yours up in its manual. A sauna is far hotter than any of them, so wearing the watch there is at your own risk and may void the warranty; Garmin's own advice is to leave it outside.
+
+The temperature comes from one sensor inside the case. Glass and bezel face the hot air and can be much hotter. The alerts help you to leave earlier, but no app can protect the watch.
