@@ -13,7 +13,7 @@ flow:
   - { pic: gym, label: "Hevy", gives: "sets", text: "You finish a workout.", href: "https://www.hevyapp.com/" }
   - { pic: "page:hevy2garmin-workout", label: "hevy2garmin", gives: "activity", text: "Adds the heart rate from your watch." }
   - { pic: chart, label: "Garmin Connect", text: "Every set, with its exercise.", href: "https://connect.garmin.com/" }
-needs: ["Hevy Pro, because the Hevy API needs it", A Garmin Connect account, "A host for the web app"]
+needs: ["Hevy Pro, because the Hevy API needs it", A Garmin Connect account, "A computer or server for the web app"]
 prompt: "help me decide between the original hevy2garmin and this self-hosted fork, then set up the one that fits."
 goesWith:
   - { id: coachctl, why: "Reads the same Hevy workouts for coaching and can write routines." }

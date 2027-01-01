@@ -1,0 +1,34 @@
+---
+title: "“Mia has a birthday tomorrow” is not a message to Mia"
+line: What goes wrong when software sorts spoken notes, and the small rules that fixed it.
+date: 2027-01-01
+draft: true
+pics: ["watch:voice-notes-recording", sort, mail]
+---
+import Flow from '../../components/Flow.astro';
+
+[Voice Notes](/projects/voice-notes/) looks at the first words of a note to decide where it goes. "Work: send the offer" becomes a mail to work. Then people could add words of their own, and the obvious word for a person is their name.
+
+<Flow steps={[
+  { pic: 'watch:voice-notes-recording', label: '“Mia has a birthday tomorrow, get a present”', gives: '“Mia”' },
+  { pic: 'sort', label: 'The sorter finds a match', gives: 'sent' },
+  { pic: 'mail', label: 'Mia reads about her present' },
+]} />
+
+## A miss is cheap, a false hit is not
+
+If the sorter misses a word, the note waits on your page and costs one tap. If it finds a word that was not meant, the mail is gone. So the two are not worth the same.
+
+For words people add themselves, a match now needs a pause after the word, which the transcript shows as a full stop, comma or colon. "Mia: dinner is at seven" goes out. "Mia has a birthday" stays.
+
+## "Next Tuesday" is hard
+
+A note that starts with "Appointment" becomes a calendar entry. A language model pulls out the date, and it was bad at it: "next Tuesday at three", said in German on a Saturday, landed on a Wednesday.
+
+The model was doing the sums itself. Now it gets a table of the next 21 days with their weekdays and only has to look one up. Code checks the weekday afterwards.
+
+## Leave it empty
+
+"Task: send the invoice" came back with a due date nobody had said. The form had a field for a date, so the model filled it in.
+
+Two rules help: nothing may be added that is not in the note, and an appointment without a time is refused with "no time found". A question is better than a wrong entry that looks right.

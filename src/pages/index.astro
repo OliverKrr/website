@@ -4,7 +4,7 @@ import Flow from '../components/Flow.astro';
 import Kit from '../components/Kit.astro';
 import Card from '../components/Card.astro';
 import { lap } from '../data/lap';
-import { allPosts, allProjects, day } from '../lib/content';
+import { allPosts, allProjects, when } from '../lib/content';
 const projects = await allProjects();
 const posts = await allPosts();
 const watches = projects.filter((p) => p.data.kind === 'watch');
@@ -29,7 +29,7 @@ const rest = projects.filter((p) => p.data.kind !== 'watch');
   <section class="band tint">
     <div class="wrap">
       <h2>Posts</h2>
-      <div class="grid three">{posts.slice(0, 3).map((p) => <Card href={`/posts/${p.id}/`} pics={p.data.pics} name={p.data.title} line={p.data.line} note={day(p.data.date)} />)}</div>
+      <div class="grid three">{posts.slice(0, 3).map((p) => <Card href={`/posts/${p.id}/`} pics={p.data.pics} name={p.data.title} line={p.data.line} note={when(p.data)} />)}</div>
     </div>
   </section>
   <section class="band wrap">

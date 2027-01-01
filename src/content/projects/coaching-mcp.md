@@ -15,7 +15,7 @@ flow:
   - { pic: chat, label: "Your chat app", gives: "words", text: "Claude, ChatGPT, Gemini or another that speaks MCP." }
   - { pic: server, label: "coaching-mcp", gives: "memory", text: "On a server you or a friend run." }
   - { pic: record, label: "Your own record", text: "One for each person. Edit, export or delete it in the browser." }
-needs: ["A host that runs Docker and is reachable over HTTPS", "A sign-in provider such as Google", "A chat app that accepts custom MCP connectors"]
+needs: ["A computer that runs Docker and is reachable over HTTPS, for example a Raspberry Pi at home or a small rented server", "A sign-in provider such as Google", "A chat app that accepts custom MCP connectors"]
 prompt: "help me run a coaching-mcp server and connect my chat app to it. Ask first who will use it and where it can run."
 goesWith:
   - { id: voice-notes, why: "Spoken notes arrive in the coaching journal." }

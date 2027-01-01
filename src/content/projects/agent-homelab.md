@@ -1,6 +1,6 @@
 ---
 name: agent-homelab
-line: A home for Claude Code agents, on a Raspberry Pi, a Mac or both.
+line: A home for Claude Code agents, on a small computer of your own.
 kind: tool
 order: 8
 repo: https://github.com/OliverKrr/agent-homelab
@@ -9,9 +9,9 @@ shape: picture
 pic: "home"
 flow:
   - { pic: phone, label: "The Claude app", gives: "chat", text: "On your phone, wherever you are." }
-  - { pic: home, label: "A small computer at home", gives: "work", text: "A Raspberry Pi, a Mac or both." }
+  - { pic: home, label: "A small computer at home", gives: "work", text: "For example a Raspberry Pi, a Mac or both." }
   - { pic: agent, label: "Your agents", text: "They keep going when your laptop is closed." }
-needs: ["A Debian computer such as a Raspberry Pi 4 or 5 with 4 GB, or a Mac with Apple silicon and 16 GB", "A claude.ai account for the agents"]
+needs: ["A computer that stays on and runs Debian, itself or in a virtual machine. For example a Raspberry Pi 4 or 5 with 4 GB, or a Mac with Apple silicon and 16 GB", "A claude.ai account for the agents"]
 prompt: "help me plan a home server for my agents with this blueprint. Ask which computers I have and what the agents should do."
 goesWith:
   - { id: coachctl, why: "A coaching agent is a good first tenant." }

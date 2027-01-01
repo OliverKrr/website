@@ -39,4 +39,6 @@ A new project: its `.md`, a wish in `kit.ts`, a link there if it connects to ano
 - **Settings come from the app.** When a watch app gains, drops or changes a setting, its page here changes in the same piece of work:
   compare with `settings.xml` and `properties.xml`, and for the zone and hill pictures with `AppConfig.mc`, `ZoneColor.mc`, `PowerSwitch.mc`.
 - **`SITE_URL`** is the public address at build time. Without it every page says `noindex`.
+- **A post starts as `draft: true`**: the preview shows it marked as a draft, a public build leaves it out. Oliver reads it, then the line goes.
+- **A link that belongs to a picture or a row covers all of it**, so a tap on the picture works (Oliver, 2027-01-01).
 - New packages wait three days after their release (`.npmrc`).

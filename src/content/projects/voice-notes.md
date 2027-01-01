@@ -14,7 +14,7 @@ shots:
   - { src: ../../assets/shots/voice-notes-note-playback.png, alt: "A note on the watch, ready to play" }
 flow:
   - { pic: "watch:voice-notes-recording", label: "You speak", gives: "audio", text: "Without a phone nearby, it waits." }
-  - { pic: transcribe, label: "Your server writes", gives: "text", text: "With the Whisper service you choose." }
+  - { pic: transcribe, label: "Your server writes", gives: "text", text: "With a Whisper service, for example Scaleway in Paris." }
   - { pic: sort, label: "The first word sorts it", text: "To mail, calendar, an agent, or just your page." }
 screens:
   - title: While recording
@@ -49,7 +49,7 @@ settings:
 gallery:
   - { src: ../../assets/shots/voice-notes-web.png, alt: "The notes page with two notes", text: "**Your page**: listen, correct the text, share it" }
   - { src: ../../assets/shots/voice-notes-archive.png, alt: "The archive with filters", text: "**Archive**: every note and where it went" }
-needs: [A Garmin watch with a microphone and Connect IQ 6.0.3, "A host that runs Docker and is reachable over HTTPS", "An API key for a Whisper endpoint"]
+needs: [A Garmin watch with a microphone and Connect IQ 6.0.3, "A computer that runs Docker and is reachable over HTTPS, for example a Raspberry Pi at home or a small rented server", "An API key for a Whisper service. I use [Scaleway](https://www.scaleway.com/en/generative-apis/): it runs in Paris, 60 minutes are free, then 0.003 € a minute"]
 prompt: "help me run my own voice-notes server and connect the watch app to it. Ask first where I can run Docker and how I publish it over HTTPS."
 goesWith:
   - { id: coach-glance, why: "“Talk to coach” opens the recorder with the note already addressed to your coach." }
@@ -60,6 +60,19 @@ goesWith:
 ## Say where it goes
 
 "Work: send the offer on Monday" goes to your work mail. "Appointment: dentist on Friday at ten" becomes a calendar entry. "Coach: my calf is tight" reaches your coach. You choose the words, and a note without one simply waits on your page.
+
+## Which Whisper service
+
+Any service that speaks the OpenAI format works. Mine is [Scaleway](https://www.scaleway.com/en/generative-apis/), and it is the default, so you only fill in the key:
+
+```sh
+NOTES_STT_URL=https://api.scaleway.ai/v1   # default
+NOTES_STT_MODEL=whisper-large-v3           # default
+NOTES_STT_LANGUAGE=en                      # default is de; empty detects it
+NOTES_STT_KEY=<your key>
+```
+
+The models run in Paris. The first 60 minutes are free, then a minute costs 0.003 € before tax (January 2027).
 
 ## Set it up
 

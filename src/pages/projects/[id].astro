@@ -65,7 +65,7 @@ Today: Sat 2026-10-17, 09:30 (Europe/Berlin)
     <div class="cols" id="setup">
       <div class="prose"><Content /></div>
       <aside>
-        <section><h2>What you need</h2><ul>{d.needs.map((n) => <li>{n}</li>)}</ul></section>
+        <section><h2>What you need</h2><ul>{d.needs.map((n) => <li set:html={rich(n)} />)}</ul></section>
         <section><h2>Let your assistant help</h2><p>Paste this into Claude, ChatGPT or another assistant that can open links.</p><pre tabindex="0">{ask(d)}</pre></section>
       </aside>
     </div>
@@ -83,7 +83,7 @@ Today: Sat 2026-10-17, 09:30 (Europe/Berlin)
   .head { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 28px clamp(24px, 4vw, 60px); align-items: center; }
   .head.picture { grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); }
   .intro { display: grid; gap: 16px; }
-  .jump { display: flex; flex-wrap: wrap; gap: 4px 22px; font-weight: 600; } .jump a { min-height: 40px; display: inline-flex; align-items: center; }
+  .jump { display: flex; flex-wrap: wrap; gap: 4px 22px; font-weight: 600; } .jump a { min-height: 44px; display: inline-flex; align-items: center; }
   .faces { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(10px, 1.6vw, 22px); }
   .big { max-width: 340px; }
   .shot { width: 100%; max-height: 440px; object-fit: cover; object-position: top; border-radius: 18px; border: 1px solid var(--line); }

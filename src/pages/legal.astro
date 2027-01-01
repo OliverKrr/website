@@ -1,12 +1,15 @@
 ---
 import Base from '../layouts/Base.astro';
+import { site } from '../data/site';
 ---
 <Base title="Legal notice and privacy">
   <div class="wrap page">
     <h1>Legal notice and privacy</h1>
     <div class="prose">
       <h2>Legal notice</h2>
-      <p>This is a preview that is not public. The legal notice, with name, postal address and contact, is added before the site goes online.</p>
+      <p>{site.person}<br />Hörgelstraße 3<br />76228 Karlsruhe<br />Germany</p>
+      <p>Email: <a href={`mailto:${site.mail}`}>{site.mail}</a></p>
+      <p>Responsible for the posts: {site.person}, same address.</p>
       <h2>Privacy</h2>
       <p>This site sets no cookies, counts no visitors and loads nothing from other servers. Fonts and pictures come from the site itself. How the host handles access logs is added here once the host is chosen.</p>
       <p>The apps and servers have privacy notes of their own in their repositories.</p>

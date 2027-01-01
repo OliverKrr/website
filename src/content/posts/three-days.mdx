@@ -1,0 +1,47 @@
+---
+title: Wait three days before you update
+line: A short delay keeps most hijacked releases off a home server, and one exception keeps it safe.
+date: 2027-01-01
+draft: true
+pics: [blocks, calendar, server]
+---
+import Flow from '../../components/Flow.astro';
+
+"Always update at once" is good advice until the update itself is the attack. Somebody takes over a maintainer's account, publishes a version with a surprise in it, and every computer that updates at once has it.
+
+<Flow steps={[
+  { pic: 'blocks', label: 'A new release', gives: 'waits' },
+  { pic: 'calendar', label: 'Three days', gives: 'all well', text: 'Hijacked releases are usually pulled within two.' },
+  { pic: 'server', label: 'Your server', text: 'Installs what survived.' },
+]} />
+
+## One number, everywhere
+
+The delay only helps if every path has it. The one you forgot is the way in.
+
+```ini
+# .npmrc
+min-release-age=3
+```
+
+```toml
+# pyproject.toml
+[tool.uv]
+exclude-newer = "3 days"
+```
+
+```yaml
+# .github/dependabot.yml
+cooldown:
+  default-days: 3
+```
+
+Container images need it too. Watchtower, for example, has `WATCHTOWER_COOLDOWN_DELAY`.
+
+## What about security fixes?
+
+They wait as well, and that is the price. So one exception: a fix may go in after 24 hours if a scanner confirms that it closes the hole and brings no new critical one, and if the service is healthy after the swap. If not, the old version comes back.
+
+An AI model may look at the change too, but it can only say no. What gets updated is fixed before the model reads anything, so a poisoned web page cannot talk it into more.
+
+The details are in the [supply-chain lessons of agent-homelab](https://github.com/OliverKrr/agent-homelab/blob/main/docs/lessons/supply-chain.md).

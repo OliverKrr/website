@@ -2,14 +2,14 @@
 import Base from '../../layouts/Base.astro';
 import Card from '../../components/Card.astro';
 import Subscribe from '../../components/Subscribe.astro';
-import { allPosts, day } from '../../lib/content';
+import { allPosts, when } from '../../lib/content';
 const posts = await allPosts();
 ---
 <Base title="Posts" description="How the parts work, and what broke on the way.">
   <div class="wrap page">
     <h1>Posts</h1>
     <p class="lede">How the parts work, and what broke on the way.</p>
-    <div class="list">{posts.map((p) => <Card href={`/posts/${p.id}/`} pics={p.data.pics} name={p.data.title} line={p.data.line} note={day(p.data.date)} />)}</div>
+    <div class="list">{posts.map((p) => <Card href={`/posts/${p.id}/`} pics={p.data.pics} name={p.data.title} line={p.data.line} note={when(p.data)} />)}</div>
     <div id="subscribe"><Subscribe /></div>
   </div>
 </Base>

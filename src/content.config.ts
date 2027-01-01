@@ -31,7 +31,7 @@ const projects = defineCollection({
 
 const posts = defineCollection({
   loader: glob({ pattern: '*.mdx', base: './src/content/posts' }),
-  schema: z.object({ title: z.string(), line: z.string(), date: z.coerce.date(), pics: z.array(z.string()) }),
+  schema: z.object({ title: z.string(), line: z.string(), date: z.coerce.date(), draft: z.boolean().default(false), pics: z.array(z.string()) }),
 });
 
 export const collections = { projects, posts };

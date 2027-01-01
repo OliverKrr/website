@@ -1,7 +1,11 @@
 ---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
 import Base from '../layouts/Base.astro';
 import Pic from '../components/Pic.astro';
 import { site } from '../data/site';
+// His photo: put it at src/assets/oliver.jpg and it shows. Until then a drawing stands in.
+const me = Object.values(import.meta.glob<ImageMetadata>('../assets/oliver.jpg', { eager: true, import: 'default' }))[0];
 const how = [
   ['blocks', 'Small parts', 'Each does one job and works without the others.'],
   ['record', 'Your data at your place', 'Plain files, your own server, your own keys.'],
@@ -11,10 +15,17 @@ const how = [
 ---
 <Base title="About" description={`${site.person}, software engineer in Karlsruhe, and why these tools exist.`}>
   <div class="wrap page">
-    <h1>I build the tools I want to use myself.</h1>
+    <div class="top">
+    <div>
+    <h1>Hi, I am Oliver.</h1>
     <div class="prose">
-      <p>I am {site.person}, a senior software engineer in Karlsruhe, Germany. I studied at KIT, and at work I build AI and IIoT software for industrial manufacturing at <a href="https://github.com/prenode">prenode</a>. This site is private and is about the rest.</p>
+      <p>I run, I lift and I like the sauna, and my watch is always with me. When an app for it was missing, I started to build one. Then came the next.</p>
+      <p>In working life I am {site.person}, a senior software engineer in Karlsruhe, Germany. I studied at KIT, and at <a href="https://prenode.de">prenode</a> I build AI and IIoT software for industrial manufacturing. This site is private and is about the rest.</p>
       <p>At home, AI agents run on a Raspberry Pi and a Mac mini. One coaches my training. Others look after the server they live on.</p>
+      <p>I make these things for myself first. What holds up, I share, because somebody else is probably missing it too.</p>
+    </div>
+    </div>
+    <div class="me">{me ? <Image src={me} alt={site.person} width={760} loading="eager" /> : <Pic name="run" eager />}</div>
     </div>
     <h2>How I build</h2>
     <ul>{how.map(([pic, name, text]) => <li><Pic name={pic} /><h3>{name}</h3><p>{text}</p></li>)}</ul>
@@ -24,6 +35,8 @@ const how = [
 </Base>
 <style>
   .page { padding-block: clamp(14px, 2.5vw, 34px) 80px; }
+  .top { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: 28px clamp(28px, 6vw, 88px); align-items: center; } .me { width: 100%; max-width: 380px; } .me :global(img) { display: block; border-radius: 28px; }
+  @media (max-width: 720px) { .top { grid-template-columns: minmax(0, 1fr); } .me { max-width: 220px; order: -1; } }
   h1 { max-width: 18ch; margin-bottom: 26px; } h2 { margin-top: 60px; }
   .prose, .hello { font-size: 1.12rem; } .hello { margin-top: 14px; max-width: 62ch; }
   ul { list-style: none; margin: 24px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 28px; }

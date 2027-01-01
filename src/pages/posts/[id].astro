@@ -3,7 +3,7 @@ import { render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import Pic from '../../components/Pic.astro';
 import Subscribe from '../../components/Subscribe.astro';
-import { allPosts, day } from '../../lib/content';
+import { allPosts, when } from '../../lib/content';
 export async function getStaticPaths() {
   return (await allPosts()).map((post) => ({ params: { id: post.id }, props: { post } }));
 }
@@ -16,7 +16,7 @@ const { Content } = await render(post);
       <div class="cover">{post.data.pics.map((p) => <Pic name={p} eager />)}</div>
       <h1>{post.data.title}</h1>
       <p class="lede">{post.data.line}</p>
-      <time datetime={post.data.date.toISOString().slice(0, 10)}>{day(post.data.date)}</time>
+      <time datetime={post.data.date.toISOString().slice(0, 10)}>{when(post.data)}</time>
     </header>
     <div class="prose"><Content /></div>
     <Subscribe />

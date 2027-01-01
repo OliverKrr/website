@@ -12,7 +12,7 @@ flow:
   - { pic: terminal, label: "coachctl", gives: "facts", text: "Fetches, checks, writes back." }
   - { pic: agent, label: "Your coding agent", gives: "decisions", text: "Claude Code, Codex, Gemini CLI and others." }
   - { pic: record, label: "Your record", text: "Journal, goals and plans as plain files." }
-needs: [A Mac or Linux computer, "Claude Code, Codex, Gemini CLI or another agent with a shell", "Your own API keys; each integration is optional"]
+needs: ["A computer with a terminal, for example a Mac or a Linux machine. On Windows use WSL, its built-in Linux; I have not tried that yet", "Claude Code, Codex, Gemini CLI or another agent with a shell", "Your own API keys; each integration is optional"]
 prompt: "install coachctl, then run `coachctl setup` and follow it with me, one step at a time."
 goesWith:
   - { id: coach-glance, why: "Shows the note coachctl writes each morning on your watch." }
