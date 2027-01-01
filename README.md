@@ -7,3 +7,7 @@ Built with [Astro](https://astro.build): static pages, no cookies, no tracking, 
 `just setup`, then `just dev`; the rest is in [CLAUDE.md](CLAUDE.md).
 
 Found a mistake, or is something unclear? [Open an issue](https://github.com/OliverKrr/website/issues) or write to hello@oliverkrr.de.
+
+## Licence
+
+The code is [MIT](LICENSE). My texts and photos are not part of that: please link to them instead of copying them.
