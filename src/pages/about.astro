@@ -30,7 +30,7 @@ const how = [
     <h2>How I build</h2>
     <ul>{how.map(([pic, name, text]) => <li><Pic name={pic} /><h3>{name}</h3><p>{text}</p></li>)}</ul>
     <h2>Say hello</h2>
-    <p class="hello">For a question about a project, open an issue in its repository on <a href={site.github}>GitHub</a>. For everything else there is <a href={site.linkedin}>LinkedIn</a>.</p>
+    <p class="hello">For a question about a project, open an issue in its repository on <a href={site.github}>GitHub</a>. For everything else, write to <a href={`mailto:${site.mail}`}>{site.mail}</a> or find me on <a href={site.linkedin}>LinkedIn</a>.</p>
   </div>
 </Base>
 <style>
