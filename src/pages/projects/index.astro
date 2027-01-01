@@ -1,0 +1,40 @@
+---
+import Base from '../../layouts/Base.astro';
+import Flow from '../../components/Flow.astro';
+import { allProjects } from '../../lib/content';
+const projects = await allProjects();
+const groups = [
+  ['On the watch', projects.filter((p) => p.data.kind === 'watch')],
+  ['On a server or your computer', projects.filter((p) => p.data.kind !== 'watch')],
+] as const;
+---
+<Base title="Projects" description="All parts: Garmin watch apps, voice notes, coaching tools and a home for agents. Open source.">
+  <div class="wrap page">
+    <h1>Projects</h1>
+    <p class="lede">Each one starts from your data at one end and puts it where you need it at the other.</p>
+    {groups.map(([title, list]) => (
+      <section>
+        <h2>{title}</h2>
+        {list.map((p) => (
+          <article>
+            <div><h3><a href={`/projects/${p.id}/`}>{p.data.name}</a></h3><p>{p.data.line}</p></div>
+            <Flow steps={p.data.flow} />
+          </article>
+        ))}
+      </section>
+    ))}
+    <section>
+      <h2>On the side</h2>
+      <article><div><h3><a href="https://spiel.ponyfreude.de/" hreflang="de">Werde Pony-Profi!</a></h3><p>A browser game for primary school children, in German. It has nothing to do with running, and it has ponies.</p></div></article>
+    </section>
+  </div>
+</Base>
+<style>
+  .page { padding-block: clamp(20px, 4vw, 48px) 80px; }
+  .lede { margin-top: 14px; }
+  section { margin-top: clamp(44px, 6vw, 72px); }
+  article { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 6fr); gap: 16px clamp(20px, 4vw, 56px); align-items: center; padding-block: 24px; border-bottom: 1px solid var(--line); }
+  article p { color: var(--soft); margin-top: 6px; }
+  h3 a { color: var(--ink); }
+  @media (max-width: 860px) { article { grid-template-columns: minmax(0, 1fr); } }
+</style>

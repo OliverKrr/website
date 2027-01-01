@@ -1,0 +1,52 @@
+---
+title: "One lap: from a spoken note to tomorrow's session"
+line: What happens between speaking into a watch and reading the answer on it, step by step.
+date: 2027-01-01
+---
+import Flow from '../../components/Flow.astro';
+
+You are four kilometres into a run and your calf feels tight. You could remember it until you are home, or you could say it.
+
+<Flow steps={['Watch', 'Phone', 'Your server', 'Coach', 'Calendar', 'Watch']} />
+
+## 1. The watch records
+
+Press START in Voice Notes and talk. Press it again to save. The watch sends the recording through the phone in small parts, and keeps it until the server confirms that every part has arrived. Without a phone nearby the note waits on the watch.
+
+## 2. A server turns it into text
+
+The [voice-notes](/projects/voice-notes/) server joins the parts and sends the audio to a Whisper endpoint you chose. Then it looks at the first words. "Coach: my calf is tight today" goes to the coach. The word has to come near the start, so mentioning your coach later in a sentence sends nothing.
+
+If you began from "Talk to coach" in [Coach Glance](/projects/coach-glance/), the note is already addressed and you can say whatever you like.
+
+## 3. The coach reads it
+
+Where it lands depends on the coach you use:
+
+- With [coachctl](/projects/coachctl/), it is a small text file in a folder. The agent reads it at its next session.
+- With [coaching-mcp](/projects/coaching-mcp/), it is an entry in the journal. Your chat assistant sees it when the next conversation starts.
+
+This is the slow part of the lap, on purpose. Nobody answers while you run. The note is there when the plan is made.
+
+## 4. The answer goes into the calendar
+
+The agent writes a note for the day into Intervals.icu:
+
+```text
+Tempo, but with the brakes on
+
+status: amber
+floor: 30' easy Z2
+plan: 5x1 km @ 4:05, 2' jog
+ceiling: +2 reps, only if RHR < 46
+```
+
+It is an ordinary calendar note. You can read it on the website, change it, or write it yourself.
+
+## 5. The watch shows it
+
+Between 5:00 and 11:00 Coach Glance looks for the note every half hour. You see the headline, the status and the range.
+
+## Use less than all of it
+
+Each step works without the others. Voice Notes is useful with nothing but your mail address. Coach Glance shows notes from a human coach. Only the calendar entry and the text file connect them, and both are formats you can read.

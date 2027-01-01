@@ -1,0 +1,73 @@
+---
+import { render } from 'astro:content';
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import Flow from '../../components/Flow.astro';
+import Watch from '../../components/Watch.astro';
+import { allProjects, ask } from '../../lib/content';
+export async function getStaticPaths() {
+  return (await allProjects()).map((project) => ({ params: { id: project.id }, props: { project } }));
+}
+const { project } = Astro.props;
+const d = project.data;
+const { Content } = await render(project);
+const names = Object.fromEntries((await allProjects()).map((p) => [p.id, p.data.name]));
+---
+<Base title={d.name} description={d.line} markdown={`/projects/${project.id}.md`}>
+  <article class="wrap page">
+    <div class:list={['head', d.shape]}>
+      <div class="intro">
+        <h1>{d.name}</h1>
+        <p class="lede">{d.line}</p>
+        <div class="row">
+          {d.store && <a class="button" href={d.store}>Get it in the Connect IQ Store</a>}
+          <a class:list={['button', d.store && 'plain']} href={d.repo}>Source on GitHub</a>
+        </div>
+      </div>
+      {d.shape === 'watch' && <div class="faces">{d.shots.map((s) => <Watch src={s.src} alt={s.alt} eager />)}</div>}
+      {d.shape === 'page' && <Image class="shot" src={d.shots[0].src} alt={d.shots[0].alt} width={1100} loading="eager" />}
+      {d.shape === 'terminal' && <pre class="term" tabindex="0">{`$ coachctl session start
+Today: Sat 2026-10-17, 09:30 (Europe/Berlin)
+
+## Open items (2 open, 1 OVERDUE)
+
+#81 [commitment] (for 2026-10-16, OVERDUE)
+    If the calf is quiet, run the 6x1k
+#84 [flag] (opened 2026-10-17)
+    HRV 18 % under baseline two days running
+
+## Journal: latest 2 in full
+...`}</pre>}
+    </div>
+    <Flow steps={d.flow} />
+    <div class="cols">
+      <div class="prose"><Content /></div>
+      <aside>
+        <section><h2>What you need</h2><ul>{d.needs.map((n) => <li>{n}</li>)}</ul></section>
+        <section><h2>Let your assistant help</h2><p>Paste this into Claude, ChatGPT or another assistant that can open links.</p><pre tabindex="0">{ask(d)}</pre></section>
+        {d.goesWith.length > 0 && <section><h2>Goes well with</h2><ul class="with">{d.goesWith.map((w) => <li><a href={`/projects/${w.id}/`}>{names[w.id]}</a> {w.why}</li>)}</ul></section>}
+      </aside>
+    </div>
+    {d.shape === 'page' && d.shots.length > 1 && <div class="more">{d.shots.slice(1).map((s) => <Image src={s.src} alt={s.alt} width={800} />)}</div>}
+  </article>
+</Base>
+<style>
+  .page { padding-block: clamp(20px, 4vw, 48px) 80px; }
+  .head { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 28px clamp(24px, 4vw, 60px); align-items: center; margin-bottom: 36px; }
+  .head.none { grid-template-columns: minmax(0, 1fr); }
+  .intro { display: grid; gap: 16px; }
+  .faces { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(10px, 1.6vw, 22px); }
+  .shot { width: 100%; max-height: 440px; object-fit: cover; object-position: top; border-radius: 14px; border: 1px solid var(--line); }
+  .term { margin: 0; background: light-dark(#0b1228, #16203f); color: #e7ecfb; border-radius: 14px; padding: 22px 24px; overflow-x: auto; font-size: 0.88rem; line-height: 1.55; }
+  .cols { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: 48px clamp(32px, 6vw, 88px); margin-top: 48px; }
+  aside { display: grid; gap: 34px; align-content: start; }
+  aside h2 { font-size: 1.25rem; }
+  aside ul { margin: 10px 0 0; padding-left: 1.1em; display: grid; gap: 8px; }
+  aside p { color: var(--soft); margin-top: 8px; }
+  aside pre { white-space: pre-wrap; overflow-wrap: anywhere; background: var(--tint); border-radius: 12px; padding: 14px 16px; margin: 12px 0 0; font-size: 0.86rem; line-height: 1.55; }
+  aside .with { list-style: none; padding: 0; }
+  .with a { font-weight: 660; }
+  .more { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 24px; margin-top: 56px; }
+  .more img { border-radius: 14px; border: 1px solid var(--line); }
+  @media (max-width: 860px) { .head, .cols { grid-template-columns: minmax(0, 1fr); } }
+</style>

@@ -1,0 +1,23 @@
+---
+import Base from '../../layouts/Base.astro';
+import { allPosts, day } from '../../lib/content';
+const posts = await allPosts();
+---
+<Base title="Posts" description="How the parts work, and what broke on the way.">
+  <div class="wrap page">
+    <h1>Posts</h1>
+    <p class="lede">How the parts work, and what broke on the way.</p>
+    <ul>{posts.map((p) => <li><time datetime={p.data.date.toISOString().slice(0, 10)}>{day(p.data.date)}</time><div><h2><a href={`/posts/${p.id}/`}>{p.data.title}</a></h2><p>{p.data.line}</p></div></li>)}</ul>
+  </div>
+</Base>
+<style>
+  .page { padding-block: clamp(20px, 4vw, 48px) 80px; }
+  .lede { margin-top: 14px; }
+  ul { list-style: none; margin: 44px 0 0; padding: 0; border-top: 2px solid var(--ink); }
+  li { display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: 6px 24px; padding-block: 28px; border-bottom: 1px solid var(--line); }
+  h2 a { color: var(--ink); text-decoration: none; }
+  h2 a:hover { text-decoration: underline; text-decoration-thickness: 2px; }
+  time, li p { color: var(--soft); }
+  li p { margin-top: 8px; }
+  @media (max-width: 700px) { li { grid-template-columns: minmax(0, 1fr); } }
+</style>

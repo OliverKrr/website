@@ -1,0 +1,62 @@
+---
+import '../styles/global.css';
+import { site } from '../data/site';
+interface Props { title?: string; description?: string; markdown?: string }
+const { title, description = site.description, markdown } = Astro.props;
+const full = title ? `${title} · ${site.name}` : site.name;
+const url = new URL(Astro.url.pathname, Astro.site);
+const live = Boolean(process.env.SITE_URL);
+const nav = [['/projects/', 'Projects'], ['/posts/', 'Posts'], ['/about/', 'About']];
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>{full}</title>
+    <meta name="description" content={description} />
+    {!live && <meta name="robots" content="noindex" />}
+    <link rel="canonical" href={url} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="alternate" type="application/rss+xml" title={site.name} href="/rss.xml" />
+    {markdown && <link rel="alternate" type="text/markdown" href={markdown} />}
+    <meta property="og:title" content={title ?? site.name} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={url} />
+    <meta property="og:type" content="website" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="wrap">
+      <a class="home" href="/"><svg viewBox="0 0 40 24" width="40" height="24" aria-hidden="true"><rect x="3" y="3" width="34" height="18" rx="9" fill="none" stroke="var(--blue)" stroke-width="6" /><circle cx="28" cy="3.5" r="3.5" fill="var(--volt)" stroke="#0b1228" stroke-width="1.2" /></svg>{site.name}</a>
+      <nav aria-label="Main">
+        {nav.map(([href, label]) => <a href={href} aria-current={Astro.url.pathname.startsWith(href) ? 'page' : undefined}>{label}</a>)}
+        <a class="gh" href={site.github}>GitHub</a>
+      </nav>
+    </header>
+    <main id="main"><slot /></main>
+    <footer>
+      <div class="wrap">
+        <p>Everything here is free and open source. If a piece is useful to you, you can <a href={site.kofi}>leave a tip</a>; it unlocks nothing.</p>
+        <nav aria-label="Footer">
+          <a href={site.github}>GitHub</a><a href={site.linkedin}>LinkedIn</a><a href="/rss.xml">RSS</a><a href="/llms.txt">For AI assistants</a><a href="/legal/">Legal notice and privacy</a>
+        </nav>
+        <p class="small">Not affiliated with Garmin, Intervals.icu, Hevy or Anthropic.</p>
+      </div>
+    </footer>
+  </body>
+</html>
+<style>
+  header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 24px; padding-block: 16px; }
+  header a { color: var(--ink); text-decoration: none; }
+  .home { display: inline-flex; align-items: center; gap: 12px; font-weight: 720; font-stretch: 112%; min-height: 44px; }
+  header nav { display: flex; gap: clamp(16px, 2.5vw, 30px); }
+  header nav a { min-height: 44px; display: inline-flex; align-items: center; font-weight: 560; }
+  header nav a:hover, header nav a[aria-current] { box-shadow: inset 0 -3px var(--blue); }
+  footer { border-top: 1px solid var(--line); padding-block: 40px 56px; }
+  footer .wrap { display: grid; gap: 14px; }
+  footer nav { display: flex; flex-wrap: wrap; gap: 2px 24px; }
+  footer nav a { min-height: 40px; display: inline-flex; align-items: center; color: var(--ink); }
+  .small { color: var(--soft); font-size: 0.9rem; }
+  @media (max-width: 480px) { .gh { display: none !important; } }
+</style>

@@ -1,0 +1,49 @@
+---
+title: "Floor, plan, ceiling: a training note that fits on a watch"
+line: The small text format behind Coach Glance, and why it holds a range.
+date: 2027-01-01
+---
+import { Image } from 'astro:assets';
+import today from '../../assets/shots/coach-glance-today.png';
+
+A plan says 5 × 1 km. Then you sleep badly, or you feel better than expected, and the plan has no answer for either.
+
+So the note that [Coach Glance](/projects/coach-glance/) shows has three lines instead of one.
+
+<Image src={today} alt="Coach Glance showing caution, a headline, and floor, plan and ceiling" width={320} class="watchshot" />
+
+- **Floor** is the least that still counts. On a bad day you do this and go home without guilt.
+- **Plan** is what was meant for today.
+- **Ceiling** is the most a good day allows, with its condition. "Only if resting heart rate is below 46" is easier to obey than "listen to your body".
+
+## The format
+
+It is plain text in a note on your Intervals.icu calendar. The note's name is the headline. The description starts with the lines the watch knows, and free text follows.
+
+```text
+status: amber
+floor: 30' easy Z2
+plan: 5x1 km @ 4:05, 2' jog
+ceiling: +2 reps, only if RHR < 46
+option: 45' easy on the bike
+
+HRV is back in its range, but yesterday was long.
+Keep the first two reps boring.
+```
+
+`status` is green, amber or red. Up to three `option` lines offer something else. Every line is optional.
+
+## Why a calendar note
+
+Anything that can write to the calendar can be the coach: a person, a script, a chat assistant or a coding agent. The watch never needs to know which. And when the watch is charging, the same note is on the website.
+
+## Let an assistant write it
+
+Give your assistant this:
+
+```text
+Read https://raw.githubusercontent.com/OliverKrr/garmin-connectiq/main/apps/coach-glance/COACH_SETUP.md
+and help me set up the daily watch note for my Coach Glance app.
+```
+
+The guide is written for the assistant. It explains the format, the ways to reach your calendar, and what to ask you first.

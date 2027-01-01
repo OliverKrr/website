@@ -1,0 +1,23 @@
+---
+// A straight piece of track: where the data starts, what handles it, where it ends up.
+interface Props { steps: string[] }
+const { steps } = Astro.props;
+---
+<ol class="flow">
+  {steps.map((s) => <li>{s}</li>)}
+  <li class="runner" aria-hidden="true"></li>
+</ol>
+<style>
+  .flow { position: relative; list-style: none; margin: 0; padding: 14px 22px !important; display: flex; justify-content: space-between; align-items: center; gap: 14px;
+    background: linear-gradient(#fff9 0 0) 0 33.3% / 100% 1.5px no-repeat, linear-gradient(#fff9 0 0) 0 66.6% / 100% 1.5px no-repeat, var(--blue); border-radius: 14px; max-width: none; }
+  li { position: relative; z-index: 1; margin: 0 !important; background: #fff; color: #0b1228; border-radius: 999px; padding: 7px 16px; font-weight: 640; font-size: 0.95rem; line-height: 1.25; text-align: center; }
+  .runner { position: absolute; z-index: 0; padding: 0; width: 18px; height: 18px; top: calc(50% - 9px); left: 0; background: var(--volt); animation: run 4.5s linear infinite; }
+  @keyframes run { from { left: 0; } to { left: calc(100% - 18px); } }
+  @keyframes down { from { top: 0; } to { top: calc(100% - 18px); } }
+  @media (max-width: 620px) {
+    .flow { flex-direction: column; gap: 22px; width: 100%; padding: 22px 14px !important;
+      background: linear-gradient(#fff9 0 0) calc(50% - 16px) 0 / 1.5px 100% no-repeat, linear-gradient(#fff9 0 0) calc(50% + 16px) 0 / 1.5px 100% no-repeat, var(--blue); }
+    .runner { left: calc(50% - 9px); animation-name: down; }
+  }
+  @media (prefers-reduced-motion: reduce) { .runner { display: none; } }
+</style>

@@ -1,0 +1,25 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../data/site';
+---
+<Base title="About" description="Oliver Karrenbauer, software engineer in Karlsruhe, and why these tools exist.">
+  <div class="wrap page">
+    <h1>I build the tools I want to use myself.</h1>
+    <div class="prose">
+      <p>I am Oliver Karrenbauer, a senior software engineer in Karlsruhe, Germany. At work I build AI and IIoT software for industrial manufacturing at <a href="https://github.com/prenode">prenode</a>. This site is private and is about the rest.</p>
+      <p>At home, AI agents run on a Raspberry Pi and a Mac mini. One coaches my training. Others look after the server they live on. What you find here began as something I wanted for myself, such as one line on my watch in the morning that says what to do today.</p>
+      <h2>How I build</h2>
+      <ul>
+        <li><strong>Small parts.</strong> Each does one job and works without the others.</li>
+        <li><strong>Your data at your place.</strong> Plain files, your own server, your own keys.</li>
+        <li><strong>Readable for agents.</strong> Every project has a guide an assistant can follow, and this site has <a href="/llms.txt">an index for them</a>.</li>
+        <li><strong>Written with agents, too.</strong> I build much of this together with Claude Code.</li>
+      </ul>
+      <h2>Earlier</h2>
+      <p>At KIT I worked on <a href="https://github.com/OliverKrr/ES-Robot-Component-Design">an expert system that helps design parts for humanoid robots</a>.</p>
+      <h2>Say hello</h2>
+      <p>For a question about a project, open an issue in its repository on <a href={site.github}>GitHub</a>. For everything else there is <a href={site.linkedin}>LinkedIn</a>.</p>
+    </div>
+  </div>
+</Base>
+<style>.page { padding-block: clamp(20px, 4vw, 48px) 80px; } h1 { max-width: 18ch; margin-bottom: 36px; }</style>
