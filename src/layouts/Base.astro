@@ -29,12 +29,14 @@ const nav = [['/projects/', 'Projects'], ['/posts/', 'Posts'], ['/about/', 'Abou
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
-    <header class="wrap">
-      <a class="home" href="/"><img src="/favicon.svg" width="34" height="34" alt="" />{site.name}</a>
+    <header id="top">
+      <div class="wrap bar">
+      <a class="home" href="/"><img src="/favicon.svg" width="34" height="34" alt="" /><span>{site.name}</span></a>
       <nav aria-label="Main">
         {nav.map(([href, label]) => <a href={href} aria-current={Astro.url.pathname.startsWith(href) ? 'page' : undefined}>{label}</a>)}
         <a class="gh" href={site.github}>GitHub</a>
       </nav>
+      </div>
     </header>
     <main id="main"><slot /></main>
     <footer>
@@ -46,19 +48,51 @@ const nav = [['/projects/', 'Projects'], ['/posts/', 'Posts'], ['/about/', 'Abou
         <p class="small">Not affiliated with Garmin, Intervals.icu, Hevy or Anthropic.</p>
       </div>
     </footer>
+    <script>
+      // Scrolled past, the header comes back as a slim bar. Its old place keeps its height, so nothing jumps.
+      const header = document.getElementById('top')!;
+      const wide = matchMedia('(min-width: 1080px)');
+      const root = document.documentElement;
+      root.classList.add('bar-ready');
+      let height = 0;
+      function measure() {
+        root.classList.remove('slim');
+        header.style.height = '';
+        height = header.offsetHeight;
+        header.style.height = `${height}px`;
+        check();
+      }
+      function check() {
+        // On a wide start page the bar shares the line with the sections (Toc.astro), which stick at the very top.
+        const shared = wide.matches && document.querySelector('.toc');
+        root.classList.toggle('slim', scrollY > 0 && scrollY >= height - (shared ? 0 : 44));
+      }
+      addEventListener('scroll', check, { passive: true });
+      addEventListener('resize', measure);
+      document.fonts.ready.then(measure);
+      measure();
+    </script>
   </body>
 </html>
 <style>
-  header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 24px; padding-block: 16px; }
+  .bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 24px; padding-block: 16px; }
   header a { color: var(--ink); text-decoration: none; }
   .home { display: inline-flex; align-items: center; gap: 12px; font-weight: 760; font-stretch: 116%; font-size: 1.2rem; min-height: 44px; }
   header nav { display: flex; gap: clamp(16px, 2.5vw, 30px); }
   header nav a { min-height: 44px; display: inline-flex; align-items: center; font-weight: 560; }
   header nav a:hover, header nav a[aria-current] { box-shadow: inset 0 -4px var(--signal); }
+  :global(.slim) .bar { position: fixed; inset: 0 0 auto; z-index: 6; flex-wrap: nowrap; padding-block: 0; height: 44px; font-size: 0.95rem; max-width: none; padding-inline: max(var(--pad), (100vw - 1180px) / 2); background: var(--bg); border-bottom: 1px solid var(--line); }
+  :global(.slim) .home { font-size: 1rem; gap: 9px; } :global(.slim) .home img { width: 26px; height: 26px; }
+  :global(html.bar-ready) { scroll-padding-top: 68px; }
   footer { border-top: 1px solid var(--line); padding-block: 40px 56px; }
   footer .wrap { display: grid; gap: 14px; }
   footer nav { display: flex; flex-wrap: wrap; gap: 2px 24px; }
   footer nav a { min-height: 40px; display: inline-flex; align-items: center; color: var(--ink); }
   .small { color: var(--soft); font-size: 0.9rem; }
-  @media (max-width: 480px) { .gh { display: none !important; } }
+  @media (max-width: 480px) { :global(html:not(.slim)) .gh { display: none; } :global(.slim) .home span { display: none; } }
+  @media (min-width: 1080px) {
+    :global(.slim:has(.toc)) .bar { height: 48px; background: none; border: 0; pointer-events: none; }
+    :global(.slim:has(.toc)) .bar a { pointer-events: auto; }
+    :global(.slim:has(.toc)) .home span { display: none; }
+  }
 </style>

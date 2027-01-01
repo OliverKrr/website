@@ -32,5 +32,8 @@ const { items } = Astro.props;
   .short { display: none; }
   @media (max-width: 560px) { .long { display: none; } .short { display: inline; } ul { justify-content: space-between; } }
   :global(html:has(.toc)) { scroll-padding-top: 49px; }
+  /* Under the slim header (Base.astro) on narrow screens, in one line with it on wide ones. */
+  @media (max-width: 1079.9px) { :global(.bar-ready) .toc { top: 43px; } :global(html.bar-ready:has(.toc)) { scroll-padding-top: 92px; } :global(.slim) a { min-height: 42px; } }
+  @media (min-width: 1080px) { :global(html.bar-ready:has(.toc)) { scroll-padding-top: 49px; } :global(.slim) ul { padding-left: calc(var(--pad) + 50px); } }
   @media (prefers-reduced-motion: no-preference) { :global(html:has(.toc)) { scroll-behavior: smooth; } }
 </style>
