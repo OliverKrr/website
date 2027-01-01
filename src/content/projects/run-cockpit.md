@@ -41,6 +41,9 @@ settings:
   - { name: "Grade to show the climb metric", default: "3 %", text: "How steep it must be before the current and lap cells switch. Low: it switches on gentle slopes. High: only on real climbs.", figure: hill }
   - { name: "Climb metric", default: "Grade-adjusted pace", text: "What you see on climbs. Grade-adjusted pace needs only the altitude. Power needs running power from the watch or a sensor." }
   - { name: "Show climb metric", default: "Auto", text: "Auto switches with the grade. Never keeps pace everywhere. Always keeps the climb metric, also on the flat." }
+gallery:
+  - { src: ../../assets/shots/run-cockpit-steady-light.png, alt: "Steady running on a light background", text: "**Light background**, for watches set that way" }
+  - { src: ../../assets/shots/run-cockpit-descent-dark.png, alt: "A fast descent", text: "**Downhill**: pace again" }
 needs: [A supported Garmin watch, Your threshold pace for the pace colours]
 prompt: "help me add Run Cockpit to my running activity and choose its settings. Ask for my watch model and my threshold pace first."
 goesWith:

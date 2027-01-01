@@ -44,6 +44,10 @@ settings:
   - { name: "Alerts", default: "vibration and light", text: "How the watch calls you: vibration, beep and screen light, each on or off." }
   - { name: "Save as activity", default: "on", text: "Puts the session into Garmin Connect, each phase as a lap. Off: it stays in the history on the watch." }
   - { name: "Record as", default: "Other", text: "Decides what Garmin makes of the session.", figure: record }
+gallery:
+  - { src: ../../assets/shots/sauna-cockpit-heat-summary.png, alt: "Table of three heat rounds", text: "**Heat rounds**: time, pulse, temperature and how far the pulse rose" }
+  - { src: ../../assets/shots/sauna-cockpit-rest-summary.png, alt: "Table of three rest phases", text: "**Rest**: how far the pulse fell in the first minute (HRR)" }
+  - { src: ../../assets/shots/sauna-cockpit-recovery-summary.png, alt: "Body Battery, stress and HRV per round", text: "**Recovery**: Body Battery, stress and HRV" }
 needs: [A supported Garmin watch]
 prompt: "explain how to run a session with Sauna Cockpit on my watch and which alerts to set. Ask for my watch model first."
 ---

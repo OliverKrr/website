@@ -46,6 +46,9 @@ settings:
   - { name: "Longest note", default: "10 minutes", text: "The recording stops and is saved after this time, so a forgotten one does not fill the watch. Up to 30 minutes." }
   - { name: "Retry waiting notes", default: "15 minutes", text: "How often the watch tries again in the background when there was no connection. 5 to 60; shorter is sooner and uses more battery." }
   - { name: "Upload piece size", default: "16 KB", text: "A recording travels in pieces. Smaller ones get through a weak connection more easily, larger ones are done sooner." }
+gallery:
+  - { src: ../../assets/shots/voice-notes-web.png, alt: "The notes page with two notes", text: "**Your page**: listen, correct the text, share it" }
+  - { src: ../../assets/shots/voice-notes-archive.png, alt: "The archive with filters", text: "**Archive**: every note and where it went" }
 needs: [A Garmin watch with a microphone and Connect IQ 6.0.3, "A host that runs Docker and is reachable over HTTPS", "An API key for a Whisper endpoint"]
 prompt: "help me run my own voice-notes server and connect the watch app to it. Ask first where I can run Docker and how I publish it over HTTPS."
 goesWith:

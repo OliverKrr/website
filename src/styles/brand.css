@@ -1,0 +1,23 @@
+/* Generated, do not edit: the colours shared by our drawings and icons. */
+:root {
+  --navy: #0e1726;
+  --signal: #ff6f52;
+  --sky: #8ecbff;
+  --coral: #ff9b85;
+  --sun: #ffd45c;
+  --mint: #8fe0b4;
+  --lilac: #c6b5ff;
+  --night: #2c365c;
+}
+[data-tile="sky"] { background: var(--sky); }
+[data-tile="coral"] { background: var(--coral); }
+[data-tile="sun"] { background: var(--sun); }
+[data-tile="mint"] { background: var(--mint); }
+[data-tile="lilac"] { background: var(--lilac); }
+[data-tile="night"] { background: var(--night); }
+[data-shot="voice-notes"] { background: var(--coral); }
+[data-shot="coach-glance"] { background: var(--lilac); }
+[data-shot="coaching-mcp"] { background: var(--lilac); }
+[data-shot="run-cockpit"] { background: var(--mint); }
+[data-shot="sauna-cockpit"] { background: var(--sun); }
+[data-shot="hevy2garmin"] { background: var(--coral); }

@@ -101,7 +101,7 @@ const hill = [0, 2, 5, 9, 4, 1, -6, -2, 3, 7, 0];
         for (const g of grades) {
           const to = y - g * 4.4;
           if (g >= limit) climb = true; else if (g <= back) climb = false;
-          html += `<path d="M${x} ${y}L${x + 60} ${to}V190H${x}z" fill="${climb ? '#ff9b85' : '#8ecbff'}"/><path d="M${x} ${y}L${x + 60} ${to}" stroke="var(--ink)" stroke-width="5" stroke-linecap="round"/><text x="${x + 30}" y="180" text-anchor="middle" font-size="17" font-weight="600" fill="#10162b">${g} %</text>`;
+          html += `<path d="M${x} ${y}L${x + 60} ${to}V190H${x}z" fill="${climb ? 'var(--coral)' : 'var(--sky)'}"/><path d="M${x} ${y}L${x + 60} ${to}" stroke="var(--ink)" stroke-width="5" stroke-linecap="round"/><text x="${x + 30}" y="180" text-anchor="middle" font-size="17" font-weight="600" fill="var(--navy)">${g} %</text>`;
           x += 60; y = to;
         }
         svg.innerHTML = html;
@@ -127,26 +127,26 @@ const hill = [0, 2, 5, 9, 4, 1, -6, -2, 3, 7, 0];
   .try label { display: inline-flex; align-items: center; gap: 10px; }
   input[type='text'], select { font: inherit; color: var(--ink); background: var(--bg); border: 2px solid var(--ink); border-radius: 10px; min-height: 44px; padding: 4px 12px; }
   input[type='text'] { width: 82px; text-align: center; }
-  input[type='text'][aria-invalid='true'] { border-color: #ff6f52; }
-  input[type='range'] { width: min(260px, 44vw); accent-color: #ff6f52; height: 44px; }
+  input[type='text'][aria-invalid='true'] { border-color: var(--signal); }
+  input[type='range'] { width: min(260px, 44vw); accent-color: var(--signal); height: 44px; }
   .zones { display: grid; grid-template-columns: repeat(auto-fit, minmax(84px, 1fr)); gap: 8px; }
-  .zones :global(b) { display: grid; place-items: center; height: 46px; border-radius: 10px; color: #10162b; font-size: 1.15rem; }
+  .zones :global(b) { display: grid; place-items: center; height: 46px; border-radius: 10px; color: var(--navy); font-size: 1.15rem; }
   .zones :global(span) { display: block; text-align: center; font-size: 0.92rem; margin-top: 5px; line-height: 1.3; }
   hill-figure svg { display: block; width: 100%; border-radius: 14px; background: var(--tint); }
   .key { display: flex; align-items: center; gap: 8px; margin-top: 10px; font-size: 0.95rem; }
-  .key i { width: 18px; height: 18px; border-radius: 5px; background: #8ecbff; } .key .gap { background: #ff9b85; margin-left: 16px; }
+  .key i { width: 18px; height: 18px; border-radius: 5px; background: var(--sky); } .key .gap { background: var(--coral); margin-left: 16px; }
   .bar { display: flex; gap: 4px; }
-  .bar span { min-height: 54px; display: grid; place-items: center; text-align: center; padding: 4px 6px; border-radius: 10px; color: #10162b; font-weight: 620; font-size: 0.92rem; line-height: 1.2; background: #8ecbff; overflow-wrap: anywhere; }
-  .bar .hot { background: #ff9b85; } .bar .often { background: #ffd45c; } .bar .night { background: #2c365c; color: #fff; }
+  .bar span { min-height: 54px; display: grid; place-items: center; text-align: center; padding: 4px 6px; border-radius: 10px; color: var(--navy); font-weight: 620; font-size: 0.92rem; line-height: 1.2; background: var(--sky); overflow-wrap: anywhere; }
+  .bar .hot { background: var(--coral); } .bar .often { background: var(--sun); } .bar .night { background: var(--night); color: #fff; }
   .hours { position: relative; height: 26px; font-size: 0.88rem; margin-top: 4px; } .hours span { position: absolute; } .hours span:last-child { translate: -50% 0; }
   .scale { position: relative; height: 92px; }
-  .ramp { height: 30px; border-radius: 10px; background: linear-gradient(90deg, #8fe0b4 57.14%, #ffd45c 57.14% 71.43%, #ff6f52 71.43%); }
+  .ramp { height: 30px; border-radius: 10px; background: linear-gradient(90deg, var(--mint) 57.14%, var(--sun) 57.14% 71.43%, var(--signal) 71.43%); }
   .tick { position: absolute; top: 0; border-left: 3px solid var(--ink); padding: 34px 0 0 8px; line-height: 1.25; font-size: 0.92rem; }
   .tick b { display: block; } .tick small { display: block; color: var(--soft); font-size: 0.86rem; }
   .t0 { translate: -100% 0; border-left: 0; border-right: 3px solid var(--ink); padding: 34px 8px 0 0; text-align: right; }
   .t1 { height: 82px; } 
   dim-figure { display: flex; flex-wrap: wrap; align-items: center; gap: 20px 36px; } .dimwatch { width: 210px; }
   fieldset { border: 0; margin: 0; padding: 0; } legend { font-weight: 640; padding: 0; margin-bottom: 4px; }
-  fieldset label { display: flex; align-items: center; gap: 10px; min-height: 36px; } input[type='radio'] { width: 20px; height: 20px; accent-color: #ff6f52; margin: 0; }
+  fieldset label { display: flex; align-items: center; gap: 10px; min-height: 36px; } input[type='radio'] { width: 20px; height: 20px; accent-color: var(--signal); margin: 0; }
   table { border-collapse: collapse; width: 100%; font-size: 0.95rem; } th, td { overflow-wrap: anywhere; } th, td { text-align: left; padding: 10px 12px 10px 0; border-bottom: 1px solid var(--line); font-weight: 400; vertical-align: top; } thead th { font-weight: 700; } tbody th { color: var(--soft); } .yes { font-weight: 660; }
 </style>

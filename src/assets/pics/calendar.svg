@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" data-tile="mint" viewBox="0 0 200 200" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <rect x="34" y="42" width="132" height="126" rx="16" fill="#fff"/>
+  <path d="M34 74V58a16 16 0 0 1 16-16h100a16 16 0 0 1 16 16v16z" fill="#0e1726"/>
+  <path d="M66 32v20M134 32v20" stroke="#0e1726" stroke-width="9"/>
+  <path d="M66 34v14M134 34v14" stroke="#fff" stroke-width="3"/>
+  <rect x="46" y="86" width="22" height="16" rx="4" fill="#8ecbff"/>
+  <rect x="46" y="110" width="22" height="16" rx="4" fill="#dfe4f2"/>
+  <rect x="74" y="86" width="22" height="16" rx="4" fill="#c6b5ff"/>
+  <rect x="74" y="110" width="22" height="16" rx="4" fill="#8ecbff"/>
+  <rect x="102" y="86" width="22" height="16" rx="4" fill="#dfe4f2"/>
+  <rect x="102" y="110" width="22" height="16" rx="4" fill="#8fe0b4"/>
+  <rect x="130" y="86" width="22" height="16" rx="4" fill="#dfe4f2"/>
+  <rect x="130" y="110" width="22" height="16" rx="4" fill="#8ecbff"/>
+  <rect x="46" y="134" width="106" height="24" rx="6" fill="#ff6f52"/>
+  <path d="M56 146h60" stroke="#fff" stroke-width="5"/>
+</svg>

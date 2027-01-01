@@ -1,9 +1,10 @@
 @import '@fontsource-variable/archivo/wdth.css';
+@import './brand.css';
 
 :root {
   color-scheme: light dark;
-  --bg: light-dark(#ffffff, #10162b);
-  --ink: light-dark(#10162b, #f1f3fb);
+  --bg: light-dark(#ffffff, var(--navy));
+  --ink: light-dark(var(--navy), #f1f3fb);
   --soft: light-dark(#55607c, #a3adc8);
   --line: light-dark(#dadfeb, #333d63);
   --tint: light-dark(#f1f3fa, #1b2340);
@@ -22,7 +23,7 @@ a { color: var(--link); text-underline-offset: 3px; text-decoration-thickness: 1
 img, svg { max-width: 100%; height: auto; }
 pre, code { font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace; }
 button { font: inherit; color: inherit; cursor: pointer; }
-:focus-visible { outline: 3px solid #ff6f52; outline-offset: 3px; }
+:focus-visible { outline: 3px solid var(--signal); outline-offset: 3px; }
 .skip { position: absolute; left: -999px; }
 .skip:focus { left: 12px; top: 12px; background: var(--bg); padding: 8px 14px; z-index: 9; }
 .wrap { max-width: calc(1180px + 2 * var(--pad)); margin-inline: auto; padding-inline: var(--pad); }

@@ -23,12 +23,13 @@ customer context. `just ci` catches addresses, not meaning.
 | Colours, type, buttons | `src/styles/global.css` |
 | For assistants | `/llms.txt` and `/projects/<id>.md`, made from the same content |
 
-A new project: its `.md`, a wish in `kit.ts`, a link there if it connects to another part, screenshots in `src/assets/shots/`.
+A new project: its `.md`, a wish in `kit.ts`, a link there if it connects to another part, its screenshots and, if needed, a new drawing through `just brand`.
 
 ## Rules
 
-- **Pictures are real.** Screenshots come from the projects' repos, with made-up data. When an app changes what a picture
-  shows, copy the new one here.
+- **The pictures** (`src/assets/`), `src/styles/brand.css` and `public/favicon.svg` are copies: change the original, never the copy.
+  In Oliver's workspace `just brand` distributes them, `just brand-check` finds what differs. Screenshots are real, with made-up data.
+  The flow on a project's page is also drawn for its README from the same frontmatter, so run `just brand` after changing one.
 - **Claims come from the repos.** Read the project's README before changing what a page says about it. What Oliver thinks
   or did is his to say: ask, or leave it out.
 - **Pictures before text** (Oliver, 2027-01-01). Every step, part and post has a picture beside it, and a flow shows all its steps at once:

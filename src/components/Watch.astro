@@ -8,7 +8,7 @@ const { src, alt, eager } = Astro.props;
 <span class="watch"><span class="case"><span class="face"><Image src={src} alt={alt} width={466} loading={eager ? 'eager' : 'lazy'} /><slot /></span></span></span>
 <style>
   .watch { position: relative; width: 100%; aspect-ratio: 1 / 1.3; display: grid; place-items: center; isolation: isolate; }
-  .watch::before { content: ''; position: absolute; z-index: -1; inset: 0 21%; border-radius: 12% / 8%; background: linear-gradient(90deg, #10162b, #2c365c 22%, #232b4d 78%, #10162b); }
+  .watch::before { content: ''; position: absolute; z-index: -1; inset: 0 21%; border-radius: 12% / 8%; background: linear-gradient(90deg, var(--navy), var(--night) 22%, #232b4d 78%, var(--navy)); }
   .case { position: relative; display: block; width: 100%; aspect-ratio: 1; border-radius: 50%; padding: 6.5%; background: linear-gradient(135deg, #8d96ab, #3a4260 32%, #1b2036 68%, #565f7d); }
   .case::before { content: ''; position: absolute; inset: 3%; border-radius: 50%; background: #08090c; }
   .face { position: relative; display: block; }
