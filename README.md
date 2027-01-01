@@ -1,4 +1,9 @@
-# website
+# oliverkrr.de
 
 The homepage for my open-source projects: Garmin watch apps, voice notes, coaching tools and agents at home.
-Built with [Astro](https://astro.build). `just setup`, `just dev`; the rest is in [CLAUDE.md](CLAUDE.md).
+See it at **[oliverkrr.de](https://oliverkrr.de/)**.
+
+Built with [Astro](https://astro.build): static pages, no cookies, no tracking, nothing loaded from other servers.
+`just setup`, then `just dev`; the rest is in [CLAUDE.md](CLAUDE.md).
+
+Found a mistake, or is something unclear? [Open an issue](https://github.com/OliverKrr/website/issues) or write to hello@oliverkrr.de.

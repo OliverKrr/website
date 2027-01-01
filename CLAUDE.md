@@ -3,7 +3,7 @@
 Oliver's own homepage: the open-source projects, posts about them, and a little about him. Static, built with
 [Astro](https://docs.astro.build); no cookies, no tracking, nothing loaded from other servers. English.
 
-Write this repo as if it were public: no host, address, user or private repo of the stack behind it, no health or
+This repo is public, drafts and history included: no host, address, user or private repo of the stack behind it, no health or
 customer context. `just ci` catches addresses, not meaning.
 
 ## Commands
