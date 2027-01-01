@@ -1,0 +1,12 @@
+{
+  // Static files only, no code. `just deploy` uploads dist/.
+  "name": "oliverkrr",
+  "compatibility_date": "2026-12-22",
+  "assets": { "directory": "./dist", "not_found_handling": "404-page" },
+  "routes": [
+    { "pattern": "oliverkrr.de", "custom_domain": true },
+    { "pattern": "www.oliverkrr.de", "custom_domain": true }
+  ],
+  "workers_dev": false,
+  "preview_urls": false
+}

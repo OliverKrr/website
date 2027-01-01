@@ -8,7 +8,8 @@ customer context. `just ci` catches addresses, not meaning.
 
 ## Commands
 
-`just setup`, then `just dev`. `just ci` before every push. `just links` now and then.
+`just setup`, then `just dev`. `just ci` before every push. `just links` now and then. `just deploy` puts the pushed state online
+(static files at Cloudflare, `wrangler.jsonc`); `just deploy --dry-run` shows what would go.
 
 ## Where things are
 
@@ -38,6 +39,7 @@ A new project: its `.md`, a wish in `kit.ts`, a link there if it connects to ano
 - **The look:** coloured tiles with flat drawings in dark blue and white. A thing keeps its tile colour everywhere. Coral marks what moves or is numbered.
 - **Settings come from the app.** When a watch app gains, drops or changes a setting, its page here changes in the same piece of work:
   compare with `settings.xml` and `properties.xml`, and for the zone and hill pictures with `AppConfig.mc`, `ZoneColor.mc`, `PowerSwitch.mc`.
+- **`public/og.png`** is the picture shown for shared links: the top of the start page at 1200 × 630, light. Renew it when that changes.
 - **`SITE_URL`** is the public address at build time. Without it every page says `noindex`.
 - **A post starts as `draft: true`**: the preview shows it marked as a draft, a public build leaves it out. Oliver reads it, then the line goes.
 - **A link that belongs to a picture or a row covers all of it**, so a tap on the picture works (Oliver, 2027-01-01).

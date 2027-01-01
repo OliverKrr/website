@@ -19,3 +19,10 @@ ci:
 # Ask every other site we link to whether the page is still there (after a build; Ko-fi answers 403 to programs)
 links:
     node scripts/check-site.mjs --external
+
+# Put the site online at https://oliverkrr.de (needs `npx wrangler login` once); --dry-run uploads nothing
+deploy *flags:
+    npx astro check
+    SITE_URL=https://oliverkrr.de npx astro build
+    node scripts/check-site.mjs
+    npx --yes wrangler@4.177.0 deploy {{flags}}
