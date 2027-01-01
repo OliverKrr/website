@@ -3,47 +3,56 @@ import Base from '../layouts/Base.astro';
 import Flow from '../components/Flow.astro';
 import Kit from '../components/Kit.astro';
 import Card from '../components/Card.astro';
+import Toc from '../components/Toc.astro';
 import { lap } from '../data/lap';
 import { allPosts, allProjects, when } from '../lib/content';
 const projects = await allProjects();
 const posts = await allPosts();
 const watches = projects.filter((p) => p.data.kind === 'watch');
 const rest = projects.filter((p) => p.data.kind !== 'watch');
+const toc = [
+  { id: 'kit', label: 'Pick your parts', short: 'Parts' },
+  { id: 'watch', label: 'On the watch' },
+  { id: 'behind', label: 'Behind the watch', short: 'Behind it' },
+  { id: 'posts', label: 'Posts' },
+  { id: 'who', label: 'Who makes this', short: 'Who' },
+];
 ---
 <Base>
+  <Toc items={toc} />
   <div class="wrap hero">
     <h1>I talk to my watch. My&nbsp;coach answers on it.</h1>
     <Flow steps={lap} eager again="and on the next run you answer" />
   </div>
   <Kit />
-  <section class="band wrap">
+  <section class="band wrap" id="watch">
     <h2>On the watch</h2>
     <p class="lede">Four free apps in the Connect IQ Store.</p>
     <div class="grid">{watches.map((p) => <Card href={`/projects/${p.id}/`} pics={[p.data.pic]} name={p.data.name} line={p.data.line} />)}</div>
   </section>
-  <section class="band wrap next">
+  <section class="band wrap next" id="behind">
     <h2>Behind the watch</h2>
     <p class="lede">What runs on a server or your computer.</p>
     <div class="grid">{rest.map((p) => <Card href={`/projects/${p.id}/`} pics={[p.data.pic]} name={p.data.name} line={p.data.line} />)}</div>
   </section>
-  <section class="band tint">
+  <section class="band tint" id="posts">
     <div class="wrap">
       <h2>Posts</h2>
       <div class="grid three">{posts.slice(0, 3).map((p) => <Card href={`/posts/${p.id}/`} pics={p.data.pics} name={p.data.title} line={p.data.line} note={when(p.data)} />)}</div>
     </div>
   </section>
-  <section class="band wrap">
+  <section class="band wrap" id="who">
     <h2>Who makes this</h2>
     <p class="me">I am Oliver, a software engineer in Karlsruhe, Germany. I build these tools for myself first and share what holds up. <a href="/about/">More about me</a></p>
   </section>
 </Base>
 <style>
-  .hero { padding-block: clamp(14px, 2.5vw, 34px) clamp(56px, 7vw, 90px); }
+  .hero { padding-block: 0 clamp(56px, 7vw, 90px); }
   h1 { margin-bottom: clamp(26px, 4vw, 48px); max-width: 21ch; }
   .lede { margin-top: 8px; }
   .grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px clamp(16px, 2.4vw, 32px); margin-top: 28px; }
   .three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .next { padding-top: 0; }
+  .next { padding-top: 0; scroll-margin-top: 28px; }
   .tint { background: var(--tint); }
   .me { margin-top: 14px; font-size: 1.2rem; max-width: 62ch; }
   @media (max-width: 860px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .three { grid-template-columns: minmax(0, 1fr); } }

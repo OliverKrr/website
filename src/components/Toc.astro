@@ -1,0 +1,36 @@
+---
+// What is on this page: a bar that stays at the top while scrolling and marks where you are.
+// short: a shorter word for narrow screens, so that the whole bar fits without scrolling sideways.
+interface Props { items: { id: string; label: string; short?: string }[] }
+const { items } = Astro.props;
+---
+<nav class="toc" aria-label="On this page">
+  <ul class="wrap">{items.map((i) => <li><a href={`#${i.id}`}>{i.short ? <><span class="long">{i.label}</span><span class="short">{i.short}</span></> : i.label}</a></li>)}</ul>
+</nav>
+<script>
+  const links = [...document.querySelectorAll<HTMLAnchorElement>('.toc a')];
+  const parts = links.map((a) => document.getElementById(a.hash.slice(1))!);
+  let waiting = false;
+  function mark() {
+    waiting = false;
+    const line = innerHeight * 0.35;
+    const end = scrollY + innerHeight >= document.documentElement.scrollHeight - 4;
+    const now = end ? parts.length - 1 : parts.findLastIndex((p) => p.getBoundingClientRect().top <= line);
+    links.forEach((a, i) => (i === now ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')));
+  }
+  addEventListener('scroll', () => { if (!waiting) { waiting = true; requestAnimationFrame(mark); } }, { passive: true });
+  addEventListener('resize', mark);
+  mark();
+</script>
+<style>
+  .toc { position: sticky; top: 0; z-index: 5; background: var(--bg); border-block: 1px solid var(--line); margin-bottom: clamp(18px, 2.5vw, 34px); }
+  ul { list-style: none; margin-block: 0; display: flex; gap: clamp(14px, 3vw, 36px); overflow-x: auto; scrollbar-width: none; }
+  a { display: flex; align-items: center; min-height: 48px; white-space: nowrap; color: var(--soft); text-decoration: none; font-weight: 560; font-size: 0.98rem; }
+  a:hover { color: var(--ink); }
+  a[aria-current] { color: var(--ink); box-shadow: inset 0 -4px var(--signal); }
+  a:focus-visible { outline-offset: -3px; }
+  .short { display: none; }
+  @media (max-width: 560px) { .long { display: none; } .short { display: inline; } ul { justify-content: space-between; } }
+  :global(html:has(.toc)) { scroll-padding-top: 49px; }
+  @media (prefers-reduced-motion: no-preference) { :global(html:has(.toc)) { scroll-behavior: smooth; } }
+</style>
