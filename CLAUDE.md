@@ -1,7 +1,7 @@
 # website
 
 Oliver's own homepage: the open-source projects, posts about them, and a little about him. Static, built with
-[Astro](https://docs.astro.build); no cookies, no tracking, nothing loaded from other servers. English.
+[Astro](https://docs.astro.build); no cookies, and nothing loaded from other servers except Cloudflare Web Analytics. English.
 
 This repo is public, drafts and history included: no host, address, user or private repo of the stack behind it, no health or
 customer context. `just ci` catches addresses, not meaning.
@@ -39,7 +39,7 @@ A new project: its `.md`, a wish in `kit.ts`, a link there if it connects to ano
 - **The look:** coloured tiles with flat drawings in dark blue and white. A thing keeps its tile colour everywhere. Coral marks what moves or is numbered.
 - **Settings come from the app.** When a watch app gains, drops or changes a setting, its page here changes in the same piece of work:
   compare with `settings.xml` and `properties.xml`, and for the zone and hill pictures with `AppConfig.mc`, `ZoneColor.mc`, `PowerSwitch.mc`.
-- **`public/_headers`** sets the security headers. Its policy allows only files of this site, so a page that loads anything from elsewhere breaks online though not in `just dev`.
+- **`public/_headers`** sets the security headers. Its policy allows only files of this site and the script of Cloudflare Web Analytics, which Cloudflare adds itself (switched on in its dashboard, no code here; the legal page describes it), so a page that loads anything from elsewhere breaks online though not in `just dev`.
 - **`public/og.png`** is the picture shown for shared links: the top of the start page at 1200 × 630, light. Renew it when that changes.
 - **`SITE_URL`** is the public address at build time. Without it every page says `noindex`.
 - **A post starts as `draft: true`**: the preview shows it marked as a draft, a public build leaves it out. Oliver reads it, then the line goes.

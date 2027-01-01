@@ -1,6 +1,7 @@
-# Sent by Cloudflare with the static files. Everything comes from the site itself; the pages carry small inline scripts and styles.
+# Sent by Cloudflare with the static files. Everything comes from the site itself, except the script of Cloudflare Web Analytics,
+# which Cloudflare adds to the pages and which reports to /cdn-cgi/rum here. The pages carry small inline scripts and styles.
 /*
-  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
   Strict-Transport-Security: max-age=31536000
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
