@@ -24,9 +24,8 @@ const start: string[] = goals.filter((g) => g.on).map((g) => g.id);
       <div class="result">
         <div>
           <h3 id="kit-title" aria-live="polite">Your parts</h3>
-          <ul class="parts">{parts.map((p) => <li data-part={p.id} class:list={{ off: !start.includes(p.id) }}><Pic name={pic(p.id)} /><div><a href={`/projects/${p.project}/`}>{p.name}</a><span>{p.line}</span></div><button type="button" data-toggle={p.id} aria-label={`${start.includes(p.id) ? 'Remove' : 'Add'} ${p.name}`}>{start.includes(p.id) ? 'Remove' : 'Add'}</button></li>)}</ul>
+          <ul class="parts">{parts.map((p) => <li data-part={p.id} class:list={{ off: !start.includes(p.id) }}><Pic name={pic(p.id)} /><div><a href={`/projects/${p.project}/`}>{p.name}</a><span>{p.line}</span><details open={start.includes(p.id)}><summary>You need</summary><ul class="needs">{p.needs.map((n) => <li set:html={n} />)}</ul></details></div></li>)}</ul>
           <div class="joins"><h3>How they connect</h3><ul>{links.map((l) => <li data-link={l.of.join(' ')} hidden={!l.of.every((x) => start.includes(x))}><span class="pair"><Pic name={pic(l.of[0])} /><i></i><Pic name={pic(l.of[1])} /></span><span>{l.text}</span></li>)}</ul></div>
-          <div class="needs"><h3>What you need</h3><ul id="kit-needs"></ul></div>
         </div>
       </div>
       <div class="ask">
@@ -37,37 +36,38 @@ const start: string[] = goals.filter((g) => g.on).map((g) => g.id);
       </div>
     </div>
   </div>
-  <script type="application/json" id="kit-data" set:html={JSON.stringify(parts).replaceAll('<', '\\u003c')} />
+  <script type="application/json" id="kit-data" set:html={JSON.stringify(parts.map(({ needs, ...p }) => p)).replaceAll('<', '\\u003c')} />
 </section>
 
 <script>
-  type Part = { id: string; name: string; needs: string[]; docs: string; label: string };
+  type Part = { id: string; name: string; docs: string; label: string };
   const parts: Part[] = JSON.parse(document.getElementById('kit-data')!.textContent!);
   const root = document.getElementById('kit')!;
   const boxes = [...root.querySelectorAll<HTMLInputElement>('input')];
-  const needs = document.getElementById('kit-needs')!;
   const prompt = document.getElementById('kit-prompt')!;
   const copy = document.getElementById('kit-copy') as HTMLButtonElement;
+
+  const list = root.querySelector<HTMLElement>('.parts')!;
+  const rows = [...list.querySelectorAll<HTMLElement>('[data-part]')];
 
   function update() {
     const on = new Set(boxes.filter((b) => b.checked).map((b) => b.value));
     const mine = parts.filter((p) => on.has(p.id));
-    root.querySelectorAll<HTMLElement>('[data-part]').forEach((e) => {
+    // Chosen parts come first and open; the others stay readable below, grey and folded.
+    for (const e of rows) {
       const has = on.has(e.dataset.part!);
+      if (e.classList.contains('off') === has) e.querySelector('details')!.open = has;
       e.classList.toggle('off', !has);
-      const b = e.querySelector('button')!;
-      b.textContent = has ? 'Remove' : 'Add';
-      b.setAttribute('aria-label', `${b.textContent} ${parts.find((p) => p.id === e.dataset.part)!.name}`);
-    });
+    }
+    list.append(...rows.filter((e) => on.has(e.dataset.part!)), ...rows.filter((e) => !on.has(e.dataset.part!)));
     let joined = 0;
     root.querySelectorAll<HTMLElement>('[data-link]').forEach((e) => {
       e.hidden = !e.dataset.link!.split(' ').every((x) => on.has(x));
       if (!e.hidden) joined++;
     });
     root.querySelector<HTMLElement>('.joins')!.hidden = joined === 0;
-    for (const s of ['.needs', '.ask']) root.querySelector<HTMLElement>(s)!.hidden = mine.length === 0;
+    root.querySelector<HTMLElement>('.ask')!.hidden = mine.length === 0;
     document.getElementById('kit-title')!.textContent = `Your parts: ${mine.length} of ${parts.length}`;
-    needs.replaceChildren(...[...new Set(mine.flatMap((p) => p.needs))].map((n) => Object.assign(document.createElement('li'), { innerHTML: n })));
     prompt.textContent = [
       'I want to:', ...mine.map((p) => `- ${p.label} (${p.name})`), '',
       'Read these guides:', ...mine.map((p) => `- ${p.docs}`), '',
@@ -76,12 +76,6 @@ const start: string[] = goals.filter((g) => g.on).map((g) => g.id);
     copy.textContent = 'Copy the prompt';
   }
   boxes.forEach((b) => b.addEventListener('change', update));
-  // The list below switches the same boxes, so nobody has to scroll back up.
-  root.querySelectorAll<HTMLButtonElement>('[data-toggle]').forEach((b) => b.addEventListener('click', () => {
-    const box = boxes.find((x) => x.value === b.dataset.toggle)!;
-    box.checked = !box.checked;
-    update();
-  }));
   copy.addEventListener('click', async () => {
     try {
       await navigator.clipboard.writeText(prompt.textContent!);
@@ -114,14 +108,15 @@ const start: string[] = goals.filter((g) => g.on).map((g) => g.id);
   label:has(:checked) .state::before { content: '✓\00a0 Added'; }
   label:hover .state { box-shadow: inset 0 0 0 2px var(--signal); }
   .result, .ask { background: var(--bg); border-radius: 22px; padding: clamp(18px, 2.6vw, 30px); }
-  .joins, .needs { margin-top: 30px; }
+  .joins { margin-top: 34px; }
   .result ul { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 14px; }
   .result li[hidden] { display: none; }
-  .parts li { display: grid; grid-template-columns: 64px minmax(0, 1fr) auto; gap: 0 16px; align-items: center; line-height: 1.35; }
-  .parts a { font-weight: 680; } .parts div span { display: block; color: var(--soft); font-size: 0.96rem; }
-  .parts button { font: inherit; font-size: 0.92rem; font-weight: 600; min-width: 92px; min-height: 44px; padding: 0 14px; border: 0; border-radius: 99px; background: none; color: var(--soft); box-shadow: inset 0 0 0 1px var(--line); cursor: pointer; }
-  .parts .off button { color: var(--ink); box-shadow: inset 0 0 0 2px var(--ink); } .parts button:hover { box-shadow: inset 0 0 0 2px var(--signal); }
-  .parts .off :global(.pic) { filter: grayscale(1); opacity: 0.4; } .parts .off a { color: var(--soft); text-decoration-color: var(--line); font-weight: 560; }
+  .result .parts { gap: 26px; }
+  .parts > li { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 0 16px; align-items: start; line-height: 1.35; }
+  .parts a { font-weight: 680; } .parts div > span { display: block; color: var(--soft); font-size: 0.96rem; }
+  summary { width: fit-content; margin-top: 4px; padding: 6px 0; font-size: 0.9rem; font-weight: 640; cursor: pointer; } .result .needs { margin-top: 2px; gap: 6px; font-size: 0.96rem; }
+  .off :global(.pic) { filter: grayscale(1); opacity: 0.4; } .off a { color: var(--soft); text-decoration-color: var(--line); font-weight: 560; } .off details { color: var(--soft); }
+  .off summary { font-weight: 500; } .off .needs :global(li)::before { background: var(--line); }
   .joins li { display: grid; grid-template-columns: 146px minmax(0, 1fr); gap: 16px; align-items: center; line-height: 1.4; }
   .pair { display: grid; grid-template-columns: 1fr 26px 1fr; align-items: center; } .pair i { height: 4px; background: var(--ink); }
   .needs :global(li) { padding-left: 20px; position: relative; line-height: 1.4; }
@@ -129,5 +124,5 @@ const start: string[] = goals.filter((g) => g.on).map((g) => g.id);
   .ask p { margin-top: 6px; }
   pre { white-space: pre-wrap; overflow-wrap: anywhere; background: var(--navy); color: #e9ecf8; border-radius: 14px; padding: 16px 18px; margin: 14px 0; font-size: 0.84rem; line-height: 1.55; box-shadow: 0 0 0 1px var(--line); }
   @media (max-width: 860px) { .cols { grid-template-columns: minmax(0, 1fr); } fieldset { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; } label { padding: 8px 8px 14px; font-size: 0.95rem; } }
-  @media (max-width: 460px) { .parts li { grid-template-columns: 48px minmax(0, 1fr) auto; gap: 0 12px; } .parts button { min-width: 84px; padding: 0 10px; } .joins li { grid-template-columns: 112px minmax(0, 1fr); } }
+  @media (max-width: 460px) { .parts > li { grid-template-columns: 48px minmax(0, 1fr); gap: 0 12px; } .joins li { grid-template-columns: 112px minmax(0, 1fr); } }
 </style>
