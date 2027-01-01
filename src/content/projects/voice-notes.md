@@ -49,7 +49,7 @@ settings:
 gallery:
   - { src: ../../assets/shots/voice-notes-web.png, alt: "The notes page with two notes", text: "**Your page**: listen, correct the text, share it" }
   - { src: ../../assets/shots/voice-notes-archive.png, alt: "The archive with filters", text: "**Archive**: every note and where it went" }
-needs: [A Garmin watch with a microphone and Connect IQ 6.0.3, "A computer that runs Docker and is reachable over HTTPS, for example a Raspberry Pi at home or a small rented server", "An API key for a Whisper service. I use [Scaleway](https://www.scaleway.com/en/generative-apis/): it runs in Paris, 60 minutes are free, then 0.003 € a minute"]
+needs: [A Garmin watch with a microphone and Connect IQ 6.0.3, "A computer that runs Docker and is reachable over HTTPS, for example a Raspberry Pi or a Proxmox VM at home, or a small rented server", "An API key for a Whisper service. I use [Scaleway](https://www.scaleway.com/en/generative-apis/): it runs in Paris, 60 minutes are free, then 0.003 € a minute"]
 prompt: "help me run my own voice-notes server and connect the watch app to it. Ask first where I can run Docker and how I publish it over HTTPS."
 together:
   id: coach-glance
