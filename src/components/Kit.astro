@@ -24,7 +24,7 @@ const start: string[] = goals.filter((g) => g.on).map((g) => g.id);
       <div class="result">
         <div>
           <h3 id="kit-title" aria-live="polite">Your parts</h3>
-          <ul class="parts">{parts.map((p) => <li data-part={p.id} class:list={{ off: !start.includes(p.id) }}><Pic name={pic(p.id)} /><div><a href={`/projects/${p.project}/`}>{p.name}</a><span>{p.line}</span><details open={start.includes(p.id)}><summary>You need</summary><ul class="needs">{p.needs.map((n) => <li set:html={n} />)}</ul></details></div></li>)}</ul>
+          <ul class="parts">{parts.map((p) => <li data-part={p.id} class:list={{ off: !start.includes(p.id) }}><button type="button" class="pick" value={p.id} aria-pressed={start.includes(p.id) ? 'true' : 'false'} aria-label={`Add ${p.name}`}><Pic name={pic(p.id)} /></button><div><a href={`/projects/${p.project}/`}>{p.name}</a><span>{p.line}</span><details open={start.includes(p.id)}><summary>You need</summary><ul class="needs">{p.needs.map((n) => <li set:html={n} />)}</ul></details></div></li>)}</ul>
           <div class="joins"><h3>How they connect</h3><ul>{links.map((l) => <li data-link={l.of.join(' ')} hidden={!l.of.every((x) => start.includes(x))}><span class="pair"><Pic name={pic(l.of[0])} /><i></i><Pic name={pic(l.of[1])} /></span><span>{l.text}</span></li>)}</ul></div>
         </div>
       </div>
@@ -50,7 +50,8 @@ const start: string[] = goals.filter((g) => g.on).map((g) => g.id);
   const list = root.querySelector<HTMLElement>('.parts')!;
   const rows = [...list.querySelectorAll<HTMLElement>('[data-part]')];
 
-  function update() {
+  // `sort` is off for a tap in the list itself, so the row stays under the finger.
+  function update(sort = true) {
     const on = new Set(boxes.filter((b) => b.checked).map((b) => b.value));
     const mine = parts.filter((p) => on.has(p.id));
     // Chosen parts come first and open; the others stay readable below, grey and folded.
@@ -58,8 +59,9 @@ const start: string[] = goals.filter((g) => g.on).map((g) => g.id);
       const has = on.has(e.dataset.part!);
       if (e.classList.contains('off') === has) e.querySelector('details')!.open = has;
       e.classList.toggle('off', !has);
+      e.querySelector('.pick')!.setAttribute('aria-pressed', String(has));
     }
-    list.append(...rows.filter((e) => on.has(e.dataset.part!)), ...rows.filter((e) => !on.has(e.dataset.part!)));
+    if (sort) list.append(...rows.filter((e) => on.has(e.dataset.part!)), ...rows.filter((e) => !on.has(e.dataset.part!)));
     let joined = 0;
     root.querySelectorAll<HTMLElement>('[data-link]').forEach((e) => {
       e.hidden = !e.dataset.link!.split(' ').every((x) => on.has(x));
@@ -75,7 +77,12 @@ const start: string[] = goals.filter((g) => g.on).map((g) => g.id);
     ].join('\n');
     copy.textContent = 'Copy the prompt';
   }
-  boxes.forEach((b) => b.addEventListener('change', update));
+  boxes.forEach((b) => b.addEventListener('change', () => update()));
+  root.querySelectorAll<HTMLButtonElement>('.pick').forEach((b) => b.addEventListener('click', () => {
+    const box = boxes.find((x) => x.value === b.value)!;
+    box.checked = !box.checked;
+    update(false);
+  }));
   copy.addEventListener('click', async () => {
     try {
       await navigator.clipboard.writeText(prompt.textContent!);
@@ -113,6 +120,10 @@ const start: string[] = goals.filter((g) => g.on).map((g) => g.id);
   .result li[hidden] { display: none; }
   .result .parts { gap: 26px; }
   .parts > li { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 0 16px; align-items: start; line-height: 1.35; }
+  .pick { position: relative; display: block; width: 100%; padding: 0; border: 0; background: none; border-radius: 14px; cursor: pointer; }
+  .pick::after { content: '✓'; position: absolute; right: -8px; bottom: -8px; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; font: 700 15px/1 system-ui, sans-serif; background: var(--ink); color: var(--bg); box-shadow: 0 0 0 3px var(--bg); }
+  .off .pick::after { content: '+'; font-size: 19px; background: var(--bg); color: var(--ink); box-shadow: inset 0 0 0 2px var(--ink), 0 0 0 3px var(--bg); }
+  .pick:hover::after { background: var(--signal); color: #0e1726; } .pick:focus-visible { outline: 3px solid var(--signal); outline-offset: 3px; }
   .parts a { font-weight: 680; } .parts div > span { display: block; color: var(--soft); font-size: 0.96rem; }
   summary { width: fit-content; margin-top: 4px; padding: 6px 0; font-size: 0.9rem; font-weight: 640; cursor: pointer; } .result .needs { margin-top: 2px; gap: 6px; font-size: 0.96rem; }
   .off :global(.pic) { filter: grayscale(1); opacity: 0.4; } .off a { color: var(--soft); text-decoration-color: var(--line); font-weight: 560; } .off details { color: var(--soft); }
