@@ -27,6 +27,8 @@ const projects = defineCollection({
       where: z.string().optional(), // where the settings are
       settings: z.array(z.object({ name: z.string(), default: z.string(), text: z.string(), figure: z.enum(['hill', 'zones', 'phases', 'temperature', 'dim', 'record', 'morning', 'keep']).optional() })).default([]),
       gallery: z.array(z.object({ src: image(), alt: z.string(), text: z.string() })).default([]),
+      // The same screen over different spans of time, side by side.
+      ranges: z.object({ title: z.string(), text: z.string(), shots: z.array(z.object({ src: image(), alt: z.string(), text: z.string() })) }).optional(),
       needs: z.array(z.string()),
       prompt: z.string(),
       goesWith: z.array(z.object({ id: z.string(), why: z.string() })).default([]),

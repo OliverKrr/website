@@ -45,9 +45,17 @@ settings:
   - { name: "Check for a new coach note", default: "30 minutes", text: "How often the watch looks for today’s note between 5:00 and 11:00, from 15 to 240 minutes. Shorter means the note shows up sooner after your coach has written it. Once it is there, the watch looks every two hours, and at night never. Opening the app always checks.", figure: morning }
   - { name: "Notify when the coach note changes", default: "on", text: "A notification when today’s or tomorrow’s note is new or was rewritten. Off: you see the change when you look. Needs Connect IQ 5.1." }
 gallery:
-  - { src: ../../assets/shots/coach-glance-fitness-year.png, alt: "Fitness and fatigue over a year", text: "**Fitness**: how fit, how tired, and the balance of both" }
   - { src: ../../assets/shots/coach-glance-load.png, alt: "Training load per week for three months", text: "**Load** per week, with what is still planned" }
   - { src: ../../assets/shots/coach-glance-volume.png, alt: "Hours per week by sport", text: "**Volume**: hours per week, by sport" }
+  - { src: ../../assets/shots/coach-glance-hrv-6-weeks.png, alt: "HRV and resting heart rate over six weeks", text: "**HRV and resting heart rate**: the 7-day mean against your normal range" }
+ranges:
+  title: From six weeks to a year
+  text: "Press START on a chart, or tap it, and it zooms out. Every chart remembers its own range. Here is **fitness**: how fit, how tired, and the balance of both."
+  shots:
+    - { src: ../../assets/shots/coach-glance-fitness-6-weeks.png, alt: "Fitness and fatigue over six weeks in Coach Glance", text: "**6 weeks**, day by day" }
+    - { src: ../../assets/shots/coach-glance-fitness-3-months.png, alt: "Fitness and fatigue over three months in Coach Glance", text: "**3 months**, week by week" }
+    - { src: ../../assets/shots/coach-glance-fitness-6-months.png, alt: "Fitness and fatigue over six months in Coach Glance", text: "**6 months**" }
+    - { src: ../../assets/shots/coach-glance-fitness-1-year.png, alt: "Fitness and fatigue over a year in Coach Glance", text: "**1 year**" }
 needs: [A supported Garmin watch, "A free Intervals.icu account that receives your Garmin data"]
 prompt: "help me set up the daily watch note for my Coach Glance app."
 together:
