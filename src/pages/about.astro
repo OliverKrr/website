@@ -25,7 +25,7 @@ const how = [
       <p>I make these things for myself first. What holds up, I share, because somebody else is probably missing it too.</p>
     </div>
     </div>
-    <div class="me">{me ? <Image src={me} alt={site.person} width={760} loading="eager" /> : <Pic name="run" eager />}</div>
+    <div class="me">{me ? <Image src={me} alt="Oliver in an orange shirt on the last metres of a marathon" width={760} loading="eager" /> : <Pic name="run" eager />}</div>
     </div>
     <h2>How I build</h2>
     <ul>{how.map(([pic, name, text]) => <li><Pic name={pic} /><h3>{name}</h3><p>{text}</p></li>)}</ul>
