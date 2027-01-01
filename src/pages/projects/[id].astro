@@ -4,6 +4,9 @@ import { Image } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
 import Flow from '../../components/Flow.astro';
 import Watch from '../../components/Watch.astro';
+import Pic from '../../components/Pic.astro';
+import Screen from '../../components/Screen.astro';
+import Figure from '../../components/Figure.astro';
 import { allProjects, ask } from '../../lib/content';
 export async function getStaticPaths() {
   return (await allProjects()).map((project) => ({ params: { id: project.id }, props: { project } }));
@@ -11,7 +14,7 @@ export async function getStaticPaths() {
 const { project } = Astro.props;
 const d = project.data;
 const { Content } = await render(project);
-const names = Object.fromEntries((await allProjects()).map((p) => [p.id, p.data.name]));
+const all = Object.fromEntries((await allProjects()).map((p) => [p.id, p.data]));
 ---
 <Base title={d.name} description={d.line} markdown={`/projects/${project.id}.md`}>
   <article class="wrap page">
@@ -23,9 +26,11 @@ const names = Object.fromEntries((await allProjects()).map((p) => [p.id, p.data.
           {d.store && <a class="button" href={d.store}>Get it in the Connect IQ Store</a>}
           <a class:list={['button', d.store && 'plain']} href={d.repo}>Source on GitHub</a>
         </div>
+        {d.settings.length > 0 && <p class="jump"><a href="#screen">What you see</a><a href="#settings">Settings</a><a href="#setup">Set it up</a></p>}
       </div>
       {d.shape === 'watch' && <div class="faces">{d.shots.map((s) => <Watch src={s.src} alt={s.alt} eager />)}</div>}
       {d.shape === 'page' && <Image class="shot" src={d.shots[0].src} alt={d.shots[0].alt} width={1100} loading="eager" />}
+      {d.shape === 'picture' && <div class="big"><Pic name={d.pic} eager /></div>}
       {d.shape === 'terminal' && <pre class="term" tabindex="0">{`$ coachctl session start
 Today: Sat 2026-10-17, 09:30 (Europe/Berlin)
 
@@ -39,35 +44,61 @@ Today: Sat 2026-10-17, 09:30 (Europe/Berlin)
 ## Journal: latest 2 in full
 ...`}</pre>}
     </div>
-    <Flow steps={d.flow} />
-    <div class="cols">
+
+    <section><h2>How it works</h2><Flow steps={d.flow} /></section>
+
+    {d.screens.length > 0 && <section id="screen"><h2>What you see</h2><div class="screens">{d.screens.map((s) => <Screen {...s} />)}</div></section>}
+
+    {d.keys.length > 0 && <section><h2>Buttons</h2><dl class="keys">{d.keys.map((k) => <div><dt>{k.key}</dt><dd>{k.does}</dd></div>)}</dl></section>}
+
+    {d.settings.length > 0 && <section id="settings">
+      <h2>Settings</h2><p class="lede">{d.where}</p>
+      <div class="settings">{d.settings.map((s) => <div class="setting"><div><h3>{s.name}</h3><p class="std">Default: <b>{s.default}</b></p></div><div><p>{s.text}</p>{s.figure && <Figure name={s.figure} />}</div></div>)}</div>
+    </section>}
+
+    <div class="cols" id="setup">
       <div class="prose"><Content /></div>
       <aside>
         <section><h2>What you need</h2><ul>{d.needs.map((n) => <li>{n}</li>)}</ul></section>
         <section><h2>Let your assistant help</h2><p>Paste this into Claude, ChatGPT or another assistant that can open links.</p><pre tabindex="0">{ask(d)}</pre></section>
-        {d.goesWith.length > 0 && <section><h2>Goes well with</h2><ul class="with">{d.goesWith.map((w) => <li><a href={`/projects/${w.id}/`}>{names[w.id]}</a> {w.why}</li>)}</ul></section>}
       </aside>
     </div>
+
     {d.shape === 'page' && d.shots.length > 1 && <div class="more">{d.shots.slice(1).map((s) => <Image src={s.src} alt={s.alt} width={800} />)}</div>}
+
+    {d.goesWith.length > 0 && <section><h2>Goes well with</h2><ul class="with">{d.goesWith.map((w) => <li><a href={`/projects/${w.id}/`}><Pic name={all[w.id].pic} /><span><b>{all[w.id].name}</b>{w.why}</span></a></li>)}</ul></section>}
   </article>
 </Base>
 <style>
-  .page { padding-block: clamp(20px, 4vw, 48px) 80px; }
-  .head { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 28px clamp(24px, 4vw, 60px); align-items: center; margin-bottom: 36px; }
-  .head.none { grid-template-columns: minmax(0, 1fr); }
+  .page { padding-block: clamp(14px, 2.5vw, 34px) 80px; }
+  .page > section, .cols { margin-top: clamp(52px, 6vw, 84px); }
+  .page > section > h2 { margin-bottom: 26px; }
+  .page > section > h2:has(+ .lede) { margin-bottom: 6px; }
+  .head { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 28px clamp(24px, 4vw, 60px); align-items: center; }
+  .head.picture { grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); }
   .intro { display: grid; gap: 16px; }
+  .jump { display: flex; flex-wrap: wrap; gap: 4px 22px; font-weight: 600; } .jump a { min-height: 40px; display: inline-flex; align-items: center; }
   .faces { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(10px, 1.6vw, 22px); }
-  .shot { width: 100%; max-height: 440px; object-fit: cover; object-position: top; border-radius: 14px; border: 1px solid var(--line); }
-  .term { margin: 0; background: light-dark(#0b1228, #16203f); color: #e7ecfb; border-radius: 14px; padding: 22px 24px; overflow-x: auto; font-size: 0.88rem; line-height: 1.55; }
-  .cols { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: 48px clamp(32px, 6vw, 88px); margin-top: 48px; }
+  .big { max-width: 340px; }
+  .shot { width: 100%; max-height: 440px; object-fit: cover; object-position: top; border-radius: 18px; border: 1px solid var(--line); }
+  .term { margin: 0; background: light-dark(#10162b, #1b2340); color: #e9ecf8; border-radius: 18px; padding: 22px 24px; overflow-x: auto; font-size: 0.88rem; line-height: 1.55; }
+  .screens { display: grid; gap: 56px; }
+  .keys { margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 18px 32px; }
+  .keys div { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 16px; align-items: center; line-height: 1.4; }
+  dt { background: #2c365c; color: #fff; border-radius: 12px; min-height: 52px; padding: 6px 8px; display: grid; place-items: center; text-align: center; font-weight: 660; font-size: 0.9rem; line-height: 1.2; } dd { margin: 0; }
+  .settings { margin-top: 20px; }
+  .setting { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 10px clamp(20px, 4vw, 56px); padding-block: 28px; border-top: 1px solid var(--line); }
+  .std { color: var(--soft); margin-top: 6px; } .std b { color: var(--ink); font-weight: 640; }
+  .cols { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 48px clamp(32px, 6vw, 88px); }
+  .prose > :global(:first-child) { margin-top: 0; }
   aside { display: grid; gap: 34px; align-content: start; }
   aside h2 { font-size: 1.25rem; }
   aside ul { margin: 10px 0 0; padding-left: 1.1em; display: grid; gap: 8px; }
   aside p { color: var(--soft); margin-top: 8px; }
-  aside pre { white-space: pre-wrap; overflow-wrap: anywhere; background: var(--tint); border-radius: 12px; padding: 14px 16px; margin: 12px 0 0; font-size: 0.86rem; line-height: 1.55; }
-  aside .with { list-style: none; padding: 0; }
-  .with a { font-weight: 660; }
+  aside pre { white-space: pre-wrap; overflow-wrap: anywhere; background: var(--tint); border-radius: 14px; padding: 14px 16px; margin: 12px 0 0; font-size: 0.86rem; line-height: 1.55; }
+  .with { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 24px 32px; }
+  .with a { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 16px; align-items: center; color: inherit; text-decoration: none; line-height: 1.4; } .with b { display: block; font-weight: 680; } .with a:hover b { text-decoration: underline; }
   .more { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 24px; margin-top: 56px; }
-  .more img { border-radius: 14px; border: 1px solid var(--line); }
-  @media (max-width: 860px) { .head, .cols { grid-template-columns: minmax(0, 1fr); } }
+  .more img { border-radius: 18px; border: 1px solid var(--line); }
+  @media (max-width: 860px) { .head, .head.picture, .cols, .setting { grid-template-columns: minmax(0, 1fr); } .big { max-width: 220px; } }
 </style>

@@ -1,23 +1,51 @@
 ---
-// A straight piece of track: where the data starts, what handles it, where it ends up.
-interface Props { steps: string[] }
-const { steps } = Astro.props;
+// The way of the data, all steps in view: a picture each, and between two pictures what is handed on.
+import Pic from './Pic.astro';
+import type { Step } from '../data/lap';
+interface Props { steps: readonly Step[]; eager?: boolean; again?: string; small?: boolean }
+const { steps, eager, again, small } = Astro.props;
 ---
-<ol class="flow">
-  {steps.map((s) => <li>{s}</li>)}
-  <li class="runner" aria-hidden="true"></li>
-</ol>
+<div class:list={['flow', { small }]}>
+  <ol style={`--n:${steps.length}`}>
+    {steps.map((s, i) => <>
+      <li class="step"><Pic name={s.pic} eager={eager} /><div><strong>{s.href ? <a href={s.href}>{s.label}</a> : s.label}</strong>{s.text && <p>{s.text}</p>}</div></li>
+      {i < steps.length - 1 && <li class="link" style={`--d:${i * 0.55}s`}><i aria-hidden="true"></i><span>{s.gives}</span></li>}
+    </>)}
+  </ol>
+  {again && <p class="again"><span>{again}</span></p>}
+</div>
 <style>
-  .flow { position: relative; list-style: none; margin: 0; padding: 14px 22px !important; display: flex; justify-content: space-between; align-items: center; gap: 14px;
-    background: linear-gradient(#fff9 0 0) 0 33.3% / 100% 1.5px no-repeat, linear-gradient(#fff9 0 0) 0 66.6% / 100% 1.5px no-repeat, var(--blue); border-radius: 14px; max-width: none; }
-  li { position: relative; z-index: 1; margin: 0 !important; background: #fff; color: #0b1228; border-radius: 999px; padding: 7px 16px; font-weight: 640; font-size: 0.95rem; line-height: 1.25; text-align: center; }
-  .runner { position: absolute; z-index: 0; padding: 0; width: 18px; height: 18px; top: calc(50% - 9px); left: 0; background: var(--volt); animation: run 4.5s linear infinite; }
-  @keyframes run { from { left: 0; } to { left: calc(100% - 18px); } }
-  @keyframes down { from { top: 0; } to { top: calc(100% - 18px); } }
-  @media (max-width: 620px) {
-    .flow { flex-direction: column; gap: 22px; width: 100%; padding: 22px 14px !important;
-      background: linear-gradient(#fff9 0 0) calc(50% - 16px) 0 / 1.5px 100% no-repeat, linear-gradient(#fff9 0 0) calc(50% + 16px) 0 / 1.5px 100% no-repeat, var(--blue); }
-    .runner { left: calc(50% - 9px); animation-name: down; }
+  ol { list-style: none; margin: 0 !important; padding: 0 !important; display: flex; align-items: flex-start; container-type: inline-size; }
+  li { margin: 0 !important; }
+  .step { flex: 1 1 0; text-align: center; max-width: 250px; }
+  .step div { margin-top: 14px; line-height: 1.35; }
+  strong { font-weight: 680; font-size: 1.08rem; }
+  strong a { color: inherit; }
+  .step p { margin-top: 5px; color: var(--soft); font-size: 0.96rem; }
+  .link { --tile: calc((100cqw - (var(--n) - 1) * var(--gap)) / var(--n)); --gap: clamp(56px, 7cqw, 92px); flex: 0 0 var(--gap); height: min(var(--tile), 250px); position: relative; }
+  .link::before { content: ''; position: absolute; left: 6px; right: 14px; top: calc(50% - 2px); height: 4px; border-radius: 2px; background: var(--ink); }
+  .link::after { content: ''; position: absolute; right: 7px; top: calc(50% - 7px); width: 14px; height: 14px; border: solid var(--ink); border-width: 4px 4px 0 0; rotate: 45deg; border-radius: 2px; }
+  .link i { position: absolute; z-index: 1; top: calc(50% - 9px); left: 0; width: 18px; height: 18px; border-radius: 50%; background: #ff6f52; box-shadow: 0 0 0 3px var(--bg); animation: across 2.75s var(--d) cubic-bezier(.5,0,.5,1) infinite backwards; }
+  .link span { position: absolute; left: -6px; right: -6px; bottom: calc(50% + 14px); text-align: center; font-size: 0.88rem; line-height: 1.2; font-weight: 560; }
+  @keyframes across { 0% { left: 0; opacity: 0; } 10% { opacity: 1; } 50% { opacity: 1; } 60%, 100% { left: calc(100% - 20px); opacity: 0; } }
+  @keyframes down { 0% { top: 0; opacity: 0; } 10% { opacity: 1; } 50% { opacity: 1; } 60%, 100% { top: calc(100% - 20px); opacity: 0; } }
+  .again { position: relative; margin: 20px calc(50% / 5) 0; height: 34px; border: 4px solid var(--ink); border-top: 0; border-radius: 0 0 22px 22px; }
+  .again::before { content: ''; position: absolute; left: -11px; top: -3px; width: 14px; height: 14px; border: solid var(--ink); border-width: 4px 0 0 4px; rotate: 45deg; border-radius: 2px; translate: 2px 0; }
+  .again span { position: absolute; left: 50%; bottom: -2px; translate: -50% 50%; background: var(--bg); padding: 0 16px; font-weight: 560; white-space: nowrap; }
+  .small .link { --gap: clamp(64px, 10cqw, 84px); }
+  .small .step { max-width: 150px; }
+  .small strong { font-size: 0.98rem; }
+  .small .link { height: min(var(--tile), 150px); }
+  @media (max-width: 720px) {
+    ol { flex-direction: column; align-items: stretch; }
+    .step, .small .step { max-width: none; display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 18px; align-items: center; text-align: left; }
+    .step div { margin: 0; }
+    .link, .small .link { flex: none; height: 42px; width: 104px; }
+    .link::before { left: calc(50% - 2px); right: auto; top: 4px; bottom: 8px; width: 4px; height: auto; }
+    .link::after { right: auto; left: calc(50% - 7px); top: auto; bottom: 6px; rotate: 135deg; }
+    .link i { left: calc(50% - 9px); top: 0; animation-name: down; }
+    .link span { left: 122px; right: auto; width: 50vw; bottom: auto; top: 11px; text-align: left; color: var(--soft); }
+    .again { display: none; }
   }
-  @media (prefers-reduced-motion: reduce) { .runner { display: none; } }
+  @media (prefers-reduced-motion: reduce) { .link i { display: none; } }
 </style>

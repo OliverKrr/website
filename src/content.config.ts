@@ -13,10 +13,15 @@ const projects = defineCollection({
       repo: z.url(),
       docs: z.url(),
       store: z.url().optional(),
-      language: z.string(),
-      shape: z.enum(['watch', 'page', 'terminal', 'none']),
+      shape: z.enum(['watch', 'page', 'terminal', 'picture']),
+      pic: z.string(), // its picture in lists, see Pic.astro
       shots: z.array(z.object({ src: image(), alt: z.string() })).default([]),
-      flow: z.array(z.string()),
+      flow: z.array(z.object({ pic: z.string(), label: z.string(), gives: z.string().optional(), text: z.string().optional(), href: z.url().optional() })),
+      // A screen with numbered points; x and y in percent of the picture.
+      screens: z.array(z.object({ title: z.string(), src: image(), alt: z.string(), marks: z.array(z.object({ x: z.number(), y: z.number(), text: z.string() })) })).default([]),
+      keys: z.array(z.object({ key: z.string(), does: z.string() })).default([]),
+      where: z.string().optional(), // where the settings are
+      settings: z.array(z.object({ name: z.string(), default: z.string(), text: z.string(), figure: z.enum(['hill', 'zones', 'phases', 'temperature', 'dim', 'record', 'morning', 'keep']).optional() })).default([]),
       needs: z.array(z.string()),
       prompt: z.string(),
       goesWith: z.array(z.object({ id: z.string(), why: z.string() })).default([]),
@@ -25,7 +30,7 @@ const projects = defineCollection({
 
 const posts = defineCollection({
   loader: glob({ pattern: '*.mdx', base: './src/content/posts' }),
-  schema: z.object({ title: z.string(), line: z.string(), date: z.coerce.date() }),
+  schema: z.object({ title: z.string(), line: z.string(), date: z.coerce.date(), pics: z.array(z.string()) }),
 });
 
 export const collections = { projects, posts };

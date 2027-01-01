@@ -1,0 +1,18 @@
+---
+import Pic from './Pic.astro';
+interface Props { href: string; pics: string[]; name: string; line: string; note?: string }
+const { href, pics, name, line, note } = Astro.props;
+---
+<a class="card" href={href}>
+  <span class="pics">{pics.map((p) => <Pic name={p} />)}</span>
+  <h3>{name}</h3><p>{line}</p>{note && <small>{note}</small>}
+</a>
+<style>
+  .card { display: grid; align-content: start; gap: 6px; color: inherit; text-decoration: none; }
+  .pics { display: flex; border-radius: 22px; overflow: hidden; margin-bottom: 10px; }
+  .pics :global(.pic) { border-radius: 0; flex: 1; }
+  .pics :global(.pic:only-child) { aspect-ratio: 1.15; }
+  .pics :global(.pic:only-child .watch) { width: 58%; }
+  p { color: var(--soft); line-height: 1.45; } small { color: var(--soft); font-size: 0.9rem; }
+  .card:hover h3 { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 4px; text-decoration-color: #ff6f52; }
+</style>

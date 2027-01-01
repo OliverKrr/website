@@ -28,7 +28,7 @@ const nav = [['/projects/', 'Projects'], ['/posts/', 'Posts'], ['/about/', 'Abou
   <body>
     <a class="skip" href="#main">Skip to content</a>
     <header class="wrap">
-      <a class="home" href="/"><svg viewBox="0 0 40 24" width="40" height="24" aria-hidden="true"><rect x="3" y="3" width="34" height="18" rx="9" fill="none" stroke="var(--blue)" stroke-width="6" /><circle cx="28" cy="3.5" r="3.5" fill="var(--volt)" stroke="#0b1228" stroke-width="1.2" /></svg>{site.name}</a>
+      <a class="home" href="/"><img src="/favicon.svg" width="34" height="34" alt="" />{site.name}</a>
       <nav aria-label="Main">
         {nav.map(([href, label]) => <a href={href} aria-current={Astro.url.pathname.startsWith(href) ? 'page' : undefined}>{label}</a>)}
         <a class="gh" href={site.github}>GitHub</a>
@@ -39,7 +39,7 @@ const nav = [['/projects/', 'Projects'], ['/posts/', 'Posts'], ['/about/', 'Abou
       <div class="wrap">
         <p>Everything here is free and open source. If a piece is useful to you, you can <a href={site.kofi}>leave a tip</a>; it unlocks nothing.</p>
         <nav aria-label="Footer">
-          <a href={site.github}>GitHub</a><a href={site.linkedin}>LinkedIn</a><a href="/rss.xml">RSS</a><a href="/llms.txt">For AI assistants</a><a href="/legal/">Legal notice and privacy</a>
+          <a href={site.github}>GitHub</a><a href={site.linkedin}>LinkedIn</a><a href="/posts/#subscribe">Get new posts</a><a href="/llms.txt">For AI assistants</a><a href="/legal/">Legal notice and privacy</a>
         </nav>
         <p class="small">Not affiliated with Garmin, Intervals.icu, Hevy or Anthropic.</p>
       </div>
@@ -49,10 +49,10 @@ const nav = [['/projects/', 'Projects'], ['/posts/', 'Posts'], ['/about/', 'Abou
 <style>
   header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 24px; padding-block: 16px; }
   header a { color: var(--ink); text-decoration: none; }
-  .home { display: inline-flex; align-items: center; gap: 12px; font-weight: 720; font-stretch: 112%; min-height: 44px; }
+  .home { display: inline-flex; align-items: center; gap: 12px; font-weight: 760; font-stretch: 116%; font-size: 1.2rem; min-height: 44px; }
   header nav { display: flex; gap: clamp(16px, 2.5vw, 30px); }
   header nav a { min-height: 44px; display: inline-flex; align-items: center; font-weight: 560; }
-  header nav a:hover, header nav a[aria-current] { box-shadow: inset 0 -3px var(--blue); }
+  header nav a:hover, header nav a[aria-current] { box-shadow: inset 0 -4px #ff6f52; }
   footer { border-top: 1px solid var(--line); padding-block: 40px 56px; }
   footer .wrap { display: grid; gap: 14px; }
   footer nav { display: flex; flex-wrap: wrap; gap: 2px 24px; }

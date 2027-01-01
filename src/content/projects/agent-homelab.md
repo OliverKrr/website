@@ -5,9 +5,12 @@ kind: tool
 order: 8
 repo: https://github.com/OliverKrr/agent-homelab
 docs: https://raw.githubusercontent.com/OliverKrr/agent-homelab/main/README.md
-language: Ansible
-shape: none
-flow: [Claude app on your phone, Your server at home, Your agents]
+shape: picture
+pic: "home"
+flow:
+  - { pic: phone, label: "The Claude app", gives: "chat", text: "On your phone, wherever you are." }
+  - { pic: home, label: "A small computer at home", gives: "work", text: "A Raspberry Pi, a Mac or both." }
+  - { pic: agent, label: "Your agents", text: "They keep going when your laptop is closed." }
 needs: ["A Debian computer such as a Raspberry Pi 4 or 5 with 4 GB, or a Mac with Apple silicon and 16 GB", "A claude.ai account for the agents"]
 prompt: "help me plan a home server for my agents with this blueprint. Ask which computers I have and what the agents should do."
 goesWith:
@@ -15,18 +18,16 @@ goesWith:
   - { id: voice-notes, why: "Runs well on the same computer and feeds the agents’ inboxes." }
 ---
 
-Agents are most useful when they keep working after you close the laptop. This blueprint gives them a computer of their own and lets you reach them from the Claude app on your phone.
-
 ![How the parts fit: you reach the agents from the Claude app, the server looks after itself, and alerts take one path to your inbox](../../assets/overview.svg)
 
 ## Agents behind guard rails
 
-Each agent is a Linux user without admin rights. A hook refuses attempts to read passwords and keys. On a Mac, or wherever you want it, the agents reach the internet but not your home network.
+Each agent is a user without admin rights, and a hook refuses attempts to read passwords and keys. Where you want it, agents reach the internet but not your home network.
 
-## A computer that looks after itself
+## It looks after itself
 
-Security updates, a watch for known vulnerabilities, restarts for services that hang, and one mail per problem instead of twenty.
+Security updates, restarts for services that hang, and one mail per problem instead of twenty.
 
 ## Written down as it broke
 
-The repository has a collection of lessons from running it: what you see, why it happens and what to do. [One post here](/posts/failures-that-looked-healthy/) tells four of them.
+The repository collects lessons: what you see, why it happens, what to do. [Four of them are a post here](/posts/failures-that-looked-healthy/).

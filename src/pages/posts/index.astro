@@ -1,5 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
+import Card from '../../components/Card.astro';
+import Subscribe from '../../components/Subscribe.astro';
 import { allPosts, day } from '../../lib/content';
 const posts = await allPosts();
 ---
@@ -7,17 +9,12 @@ const posts = await allPosts();
   <div class="wrap page">
     <h1>Posts</h1>
     <p class="lede">How the parts work, and what broke on the way.</p>
-    <ul>{posts.map((p) => <li><time datetime={p.data.date.toISOString().slice(0, 10)}>{day(p.data.date)}</time><div><h2><a href={`/posts/${p.id}/`}>{p.data.title}</a></h2><p>{p.data.line}</p></div></li>)}</ul>
+    <div class="list">{posts.map((p) => <Card href={`/posts/${p.id}/`} pics={p.data.pics} name={p.data.title} line={p.data.line} note={day(p.data.date)} />)}</div>
+    <div id="subscribe"><Subscribe /></div>
   </div>
 </Base>
 <style>
-  .page { padding-block: clamp(20px, 4vw, 48px) 80px; }
-  .lede { margin-top: 14px; }
-  ul { list-style: none; margin: 44px 0 0; padding: 0; border-top: 2px solid var(--ink); }
-  li { display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: 6px 24px; padding-block: 28px; border-bottom: 1px solid var(--line); }
-  h2 a { color: var(--ink); text-decoration: none; }
-  h2 a:hover { text-decoration: underline; text-decoration-thickness: 2px; }
-  time, li p { color: var(--soft); }
-  li p { margin-top: 8px; }
-  @media (max-width: 700px) { li { grid-template-columns: minmax(0, 1fr); } }
+  .page { padding-block: clamp(14px, 2.5vw, 34px) 80px; }
+  .lede { margin-top: 10px; }
+  .list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: 40px 32px; margin-top: 36px; }
 </style>

@@ -1,8 +1,9 @@
 ---
 import Base from '../layouts/Base.astro';
-import Lap from '../components/Lap.astro';
+import Flow from '../components/Flow.astro';
 import Kit from '../components/Kit.astro';
-import Watch from '../components/Watch.astro';
+import Card from '../components/Card.astro';
+import { lap } from '../data/lap';
 import { allPosts, allProjects, day } from '../lib/content';
 const projects = await allProjects();
 const posts = await allPosts();
@@ -11,83 +12,39 @@ const rest = projects.filter((p) => p.data.kind !== 'watch');
 ---
 <Base>
   <div class="wrap hero">
-    <div class="top">
-      <h1>I talk to my watch, and my coach answers on it.</h1>
-      <p class="lede">The coach is an AI agent. The parts around it are open source: watch apps, voice notes, a coaching record and a home for the agents.</p>
-    </div>
-    <Lap />
+    <h1>I talk to my watch. My&nbsp;coach answers on it.</h1>
+    <Flow steps={lap} eager again="and on the next run you answer" />
   </div>
-
   <Kit />
-
   <section class="band wrap">
     <h2>On the watch</h2>
-    <p class="lede gap">Four free apps in the Connect IQ Store. The pictures are the apps themselves.</p>
-    <ul class="watches">
-      {watches.map((p) => (
-        <li><a href={`/projects/${p.id}/`}>
-          <Watch src={p.data.shots[0].src} alt={p.data.shots[0].alt} />
-          <h3>{p.data.name}</h3><p>{p.data.line}</p>
-        </a></li>
-      ))}
-    </ul>
+    <p class="lede">Four free apps in the Connect IQ Store.</p>
+    <div class="grid">{watches.map((p) => <Card href={`/projects/${p.id}/`} pics={[p.data.pic]} name={p.data.name} line={p.data.line} />)}</div>
   </section>
-
-  <section class="band wrap tools">
+  <section class="band wrap next">
     <h2>Behind the watch</h2>
-    <ul>
-      {rest.map((p) => (
-        <li><a href={`/projects/${p.id}/`}><h3>{p.data.name}</h3><p>{p.data.line}</p></a><span>{p.data.language}</span></li>
-      ))}
-    </ul>
+    <p class="lede">What runs on a server or your computer.</p>
+    <div class="grid">{rest.map((p) => <Card href={`/projects/${p.id}/`} pics={[p.data.pic]} name={p.data.name} line={p.data.line} />)}</div>
   </section>
-
-  <section class="band posts">
+  <section class="band tint">
     <div class="wrap">
       <h2>Posts</h2>
-      <ul>
-        {posts.slice(0, 3).map((p) => (
-          <li><a href={`/posts/${p.id}/`}><h3>{p.data.title}</h3></a><p>{p.data.line}</p><time datetime={p.data.date.toISOString().slice(0, 10)}>{day(p.data.date)}</time></li>
-        ))}
-      </ul>
+      <div class="grid three">{posts.slice(0, 3).map((p) => <Card href={`/posts/${p.id}/`} pics={p.data.pics} name={p.data.title} line={p.data.line} note={day(p.data.date)} />)}</div>
     </div>
   </section>
-
-  <section class="band wrap me">
+  <section class="band wrap">
     <h2>Who makes this</h2>
-    <div>
-      <p>I am Oliver, a software engineer in Karlsruhe, Germany. Outside work I run AI agents at home and build tools around my own training data. I make them for myself first and share what holds up.</p>
-      <p><a href="/about/">More about me</a></p>
-    </div>
+    <p class="me">I am Oliver, a software engineer in Karlsruhe, Germany. I build these tools for myself first and share what holds up. <a href="/about/">More about me</a></p>
   </section>
 </Base>
 <style>
-  .hero { padding-bottom: clamp(48px, 6vw, 84px); }
-  .top { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 16px clamp(24px, 5vw, 72px); align-items: end; padding-block: clamp(16px, 2.5vw, 34px) clamp(24px, 3vw, 38px); }
-  .gap { margin-top: 12px; }
-  ul { list-style: none; margin: 0; padding: 0; }
-  .watches { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(20px, 3vw, 44px); margin-top: 34px; }
-  .watches a { color: inherit; text-decoration: none; display: grid; gap: 6px; }
-  .watches h3 { margin-top: 16px; }
-  .watches p, .tools p { color: var(--soft); }
-  a:hover h3 { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
-  .tools { padding-top: 0; }
-  .tools ul { margin-top: 20px; border-top: 2px solid var(--ink); }
-  .tools li { display: flex; align-items: center; justify-content: space-between; gap: 20px; border-bottom: 1px solid var(--line); }
-  .tools a { flex: 1; display: grid; grid-template-columns: minmax(0, 260px) minmax(0, 1fr); gap: 4px 24px; align-items: baseline; padding: 20px 0; color: inherit; text-decoration: none; }
-  .tools span { color: var(--soft); font-size: 0.92rem; }
-  .posts { background: var(--tint); }
-  .posts ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(28px, 4vw, 56px); margin-top: 30px; }
-  .posts li { display: grid; gap: 10px; align-content: start; }
-  .posts a { color: inherit; text-decoration: none; }
-  .posts h3 { font-size: 1.4rem; }
-  .posts time { color: var(--soft); font-size: 0.92rem; }
-  .me { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 20px clamp(24px, 5vw, 72px); }
-  .me div { display: grid; gap: 14px; font-size: 1.15rem; }
-  @media (max-width: 860px) {
-    .top, .me, .posts ul { grid-template-columns: minmax(0, 1fr); }
-    .watches { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .tools a { grid-template-columns: minmax(0, 1fr); }
-    .tools span { display: none; }
-  }
+  .hero { padding-block: clamp(14px, 2.5vw, 34px) clamp(56px, 7vw, 90px); }
+  h1 { margin-bottom: clamp(26px, 4vw, 48px); max-width: 21ch; }
+  .lede { margin-top: 8px; }
+  .grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px clamp(16px, 2.4vw, 32px); margin-top: 28px; }
+  .three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .next { padding-top: 0; }
+  .tint { background: var(--tint); }
+  .me { margin-top: 14px; font-size: 1.2rem; max-width: 62ch; }
+  @media (max-width: 860px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .three { grid-template-columns: minmax(0, 1fr); } }
 </style>

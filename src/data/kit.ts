@@ -1,13 +1,13 @@
 // The picker on the start page: what somebody wants, which piece does it, and how two pieces connect.
 export const goals = [
-  { id: 'note', label: 'See today’s coaching note on my watch', project: 'coach-glance', on: true },
-  { id: 'talk', label: 'Speak notes into my watch', project: 'voice-notes', on: true },
-  { id: 'code', label: 'Be coached by Claude Code or another coding agent', project: 'coachctl', on: true },
-  { id: 'chat', label: 'Be coached in a chat app, or coach several people', project: 'coaching-mcp', on: false },
-  { id: 'gym', label: 'Get Hevy gym workouts into Garmin Connect', project: 'hevy2garmin', on: false },
-  { id: 'home', label: 'Keep agents running at home, day and night', project: 'agent-homelab', on: false },
-  { id: 'run', label: 'Put every running number on one screen', project: 'run-cockpit', on: false },
-  { id: 'sauna', label: 'Time my sauna rounds', project: 'sauna-cockpit', on: false },
+  { id: 'note', pic: 'watch:coach-glance-today', label: 'See today’s coaching note on my watch', project: 'coach-glance', on: true },
+  { id: 'talk', pic: 'watch:voice-notes-recording', label: 'Speak notes into my watch', project: 'voice-notes', on: true },
+  { id: 'code', pic: 'terminal', label: 'Be coached by Claude Code or another coding agent', project: 'coachctl', on: true },
+  { id: 'chat', pic: 'chat', label: 'Be coached in a chat app, or coach several people', project: 'coaching-mcp', on: false },
+  { id: 'gym', pic: 'gym', label: 'Get Hevy gym workouts into Garmin Connect', project: 'hevy2garmin', on: false },
+  { id: 'home', pic: 'home', label: 'Keep agents running at home, day and night', project: 'agent-homelab', on: false },
+  { id: 'run', pic: 'watch:run-cockpit-steady-dark', label: 'Put every running number on one screen', project: 'run-cockpit', on: false },
+  { id: 'sauna', pic: 'watch:sauna-cockpit-heat', label: 'Time my sauna rounds', project: 'sauna-cockpit', on: false },
 ] as const;
 
 export const links = [

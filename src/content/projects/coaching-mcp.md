@@ -5,13 +5,16 @@ kind: server
 order: 6
 repo: https://github.com/OliverKrr/coaching-mcp
 docs: https://raw.githubusercontent.com/OliverKrr/coaching-mcp/main/README.md
-language: TypeScript
 shape: page
+pic: "page:coaching-mcp-landing"
 shots:
   - { src: ../../assets/shots/coaching-mcp-landing.png, alt: "The setup guide of a coaching-mcp server" }
   - { src: ../../assets/shots/coaching-mcp-routines.png, alt: "The page with coaching routines" }
   - { src: ../../assets/shots/coaching-mcp-account-dark.png, alt: "The account page in dark mode" }
-flow: [Your chat app, coaching-mcp, Your own record]
+flow:
+  - { pic: chat, label: "Your chat app", gives: "words", text: "Claude, ChatGPT, Gemini or another that speaks MCP." }
+  - { pic: server, label: "coaching-mcp", gives: "memory", text: "On a server you or a friend run." }
+  - { pic: record, label: "Your own record", text: "One for each person. Edit, export or delete it in the browser." }
 needs: ["A host that runs Docker and is reachable over HTTPS", "A sign-in provider such as Google", "A chat app that accepts custom MCP connectors"]
 prompt: "help me run a coaching-mcp server and connect my chat app to it. Ask first who will use it and where it can run."
 goesWith:
@@ -20,18 +23,12 @@ goesWith:
   - { id: coachctl, why: "The alternative for one person with a coding agent; it can import a record from here." }
 ---
 
-A chat forgets you when you close it. coaching-mcp is a server that remembers: goals, journal, open items and plans, for Claude, ChatGPT, Gemini or any other assistant that speaks MCP.
+## A chat forgets, this remembers
 
-## One server, several people
+Goals, journal, open items and plans are there again in the next conversation, whichever assistant you open.
 
-Everyone signs in and gets a database of their own. You can connect more than one assistant to the same record, and disconnect each one on your account page.
+## Any topic
 
-## Topics, not one sport
-
-Start with the packs for endurance training or nutrition, or describe a topic of your own. The assistant asks the setup questions in the conversation.
-
-## Your data stays yours
-
-Every document can be edited in the browser. Export and account deletion are buttons on the account page. The pages contain no JavaScript at all.
+Endurance training and nutrition come ready to use. Describe another topic, and the assistant asks the setup questions.
 
 There is no open sign-up today: you host it, and you decide who gets in.

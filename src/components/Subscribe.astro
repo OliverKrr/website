@@ -1,0 +1,22 @@
+---
+import Pic from './Pic.astro';
+const feed = new URL('/rss.xml', Astro.site).href;
+---
+<aside class="subscribe">
+  <div class="p"><Pic name="feed" /></div>
+  <div><h2>Get new posts</h2><p>Add this address to a feed reader, and each new post shows up there. No account here, no email address.</p>
+    <div class="row"><code id="feed">{feed}</code><button type="button" class="button" data-copy>Copy</button></div></div>
+</aside>
+<script>
+  const b = document.querySelector<HTMLButtonElement>('[data-copy]')!, f = document.getElementById('feed')!;
+  f.textContent = new URL('/rss.xml', location.href).href;
+  b.addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(f.textContent!); b.textContent = 'Copied'; } catch { getSelection()!.selectAllChildren(f); b.textContent = 'Selected'; }
+  });
+</script>
+<style>
+  .subscribe { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 24px; align-items: center; margin-top: 64px; background: var(--tint); border-radius: 24px; padding: clamp(18px, 3vw, 30px); max-width: 820px; }
+  h2 { font-size: 1.4rem; } p { margin: 6px 0 14px; } .row { align-items: center; }
+  code { background: var(--bg); border-radius: 10px; padding: 10px 14px; overflow-wrap: anywhere; font-size: 0.9rem; }
+  @media (max-width: 560px) { .subscribe { grid-template-columns: 76px minmax(0, 1fr); align-items: start; gap: 16px; } }
+</style>

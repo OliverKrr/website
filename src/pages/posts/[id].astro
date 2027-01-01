@@ -1,6 +1,8 @@
 ---
 import { render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
+import Pic from '../../components/Pic.astro';
+import Subscribe from '../../components/Subscribe.astro';
 import { allPosts, day } from '../../lib/content';
 export async function getStaticPaths() {
   return (await allPosts()).map((post) => ({ params: { id: post.id }, props: { post } }));
@@ -11,17 +13,20 @@ const { Content } = await render(post);
 <Base title={post.data.title} description={post.data.line}>
   <article class="wrap page">
     <header>
+      <div class="cover">{post.data.pics.map((p) => <Pic name={p} eager />)}</div>
       <h1>{post.data.title}</h1>
       <p class="lede">{post.data.line}</p>
       <time datetime={post.data.date.toISOString().slice(0, 10)}>{day(post.data.date)}</time>
     </header>
     <div class="prose"><Content /></div>
+    <Subscribe />
     <p class="back"><a href="/posts/">All posts</a></p>
   </article>
 </Base>
 <style>
   .page { padding-block: clamp(20px, 4vw, 48px) 80px; }
   header { display: grid; gap: 14px; max-width: 900px; margin-bottom: 40px; }
+  .cover { display: flex; max-width: 560px; border-radius: 22px; overflow: hidden; margin-bottom: 14px; } .cover :global(.pic) { border-radius: 0; flex: 1; }
   time { color: var(--soft); }
-  .back { margin-top: 56px; }
+  .back { margin-top: 32px; }
 </style>

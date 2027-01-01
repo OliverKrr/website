@@ -2,12 +2,14 @@
 title: "One lap: from a spoken note to tomorrow's session"
 line: What happens between speaking into a watch and reading the answer on it, step by step.
 date: 2027-01-01
+pics: ["watch:voice-notes-recording", agent, calendar]
 ---
 import Flow from '../../components/Flow.astro';
+import { lap } from '../../data/lap';
 
 You are four kilometres into a run and your calf feels tight. You could remember it until you are home, or you could say it.
 
-<Flow steps={['Watch', 'Phone', 'Your server', 'Coach', 'Calendar', 'Watch']} />
+<Flow steps={lap} />
 
 ## 1. The watch records
 

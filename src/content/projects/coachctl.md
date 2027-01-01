@@ -5,9 +5,13 @@ kind: tool
 order: 5
 repo: https://github.com/OliverKrr/coachctl
 docs: https://raw.githubusercontent.com/OliverKrr/coachctl/main/README.md
-language: Go
 shape: terminal
-flow: [Intervals.icu and Hevy, coachctl, Your agent]
+pic: "terminal"
+flow:
+  - { pic: chart, label: "Your training", gives: "data", text: "From Intervals.icu and Hevy, with your own keys.", href: "https://intervals.icu/" }
+  - { pic: terminal, label: "coachctl", gives: "facts", text: "Fetches, checks, writes back." }
+  - { pic: agent, label: "Your coding agent", gives: "decisions", text: "Claude Code, Codex, Gemini CLI and others." }
+  - { pic: record, label: "Your record", text: "Journal, goals and plans as plain files." }
 needs: [A Mac or Linux computer, "Claude Code, Codex, Gemini CLI or another agent with a shell", "Your own API keys; each integration is optional"]
 prompt: "install coachctl, then run `coachctl setup` and follow it with me, one step at a time."
 goesWith:
@@ -16,16 +20,14 @@ goesWith:
   - { id: agent-homelab, why: "Keeps the agent running when your laptop is closed." }
 ---
 
-coachctl gives a coding agent what a coach needs: a memory and access to your training. The record is a folder of plain files in git, so you can read it, diff it and take it with you.
+## Files you own
 
-## What the agent gets
+The record is a folder in git. Read it, compare it, take it with you.
 
-A journal, open items with due dates, metrics, and documents for zones, injuries or plans. Through your own keys it reads Intervals.icu and Hevy, writes workouts and notes back, and can message you on Telegram.
+## It asks first
 
-## Careful by design
-
-Every write to the record is checked. Changes to your calendar and to Hevy have a dry run, and the workspace template makes Claude Code ask first.
+Changes to your calendar and to Hevy have a dry run, and the workspace template makes Claude Code ask before it writes.
 
 ## Not only for running
 
-The same record works for strength, nutrition or sleep. Endurance sport is where it started.
+Strength, nutrition and sleep work the same way.

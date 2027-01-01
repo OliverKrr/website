@@ -1,0 +1,118 @@
+---
+// One picture of the kit: a coloured tile with a drawing, a watch or a web page on it.
+// name: a drawing from below, "watch:<shot>" or "page:<shot>" for a real screenshot from src/assets/shots/.
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import Watch from './Watch.astro';
+interface Props { name: string; eager?: boolean }
+const { name, eager } = Astro.props;
+const shots = import.meta.glob<ImageMetadata>('../assets/shots/*.png', { eager: true, import: 'default' });
+const [kind, shot] = name.split(':');
+const src = shot ? shots[`../assets/shots/${shot}.png`] : undefined;
+const tiles: Record<string, string> = {
+  transcribe: 'coral', agent: 'lilac', calendar: 'mint', mail: 'sun', chat: 'sky', phone: 'sky', record: 'mint', terminal: 'night', home: 'sky',
+  server: 'sun', gym: 'coral', chart: 'sky', run: 'mint', sauna: 'coral', cool: 'sky', file: 'lilac', sort: 'mint', pony: 'lilac', lights: 'sun', range: 'lilac', feed: 'coral', blocks: 'coral',
+};
+const byApp: [string, string][] = [['voice', 'coral'], ['coach-glance', 'lilac'], ['run', 'mint'], ['sauna', 'sun'], ['coaching', 'sky'], ['hevy', 'coral']];
+const tile = tiles[kind] ?? byApp.find(([a]) => shot?.startsWith(a))?.[1];
+if (!tile || (shot && !src)) throw new Error(`No such picture: ${name}`);
+const bars = [18, 40, 66, 34, 54, 24, 44, 16];
+---
+<span class:list={['pic', tile, kind]} aria-hidden="true">
+  {kind === 'watch' && <Watch src={src!} alt="" eager={eager} />}
+  {kind === 'page' && <span class="frame"><i></i><Image src={src!} alt="" width={700} loading={eager ? 'eager' : 'lazy'} /></span>}
+  {!shot && (
+    <svg viewBox="0 0 200 200" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      {kind === 'transcribe' && <>
+        {bars.map((h, i) => <rect x={42 + i * 15} y={62 - h / 2} width="9" height={h} rx="4.5" fill="#fff" />)}
+        <path d="M100 102v14m-8-7 8 8 8-8" stroke="#10162b" stroke-width="6" />
+        <rect x="42" y="124" width="116" height="52" rx="10" fill="#fff" /><path d="M56 140h88M56 158h56" stroke="#10162b" stroke-width="7" /></>}
+      {kind === 'agent' && <>
+        <path d="M100 56V36" stroke="#10162b" stroke-width="7" /><circle cx="100" cy="32" r="9" fill="#ffd45c" />
+        <rect x="32" y="84" width="16" height="34" rx="8" fill="#10162b" /><rect x="152" y="84" width="16" height="34" rx="8" fill="#10162b" />
+        <rect x="42" y="54" width="116" height="92" rx="32" fill="#fff" /><rect x="56" y="74" width="88" height="48" rx="22" fill="#10162b" />
+        <circle cx="82" cy="98" r="8" fill="#8fe0b4" /><circle cx="118" cy="98" r="8" fill="#8fe0b4" />
+        <path d="M74 146c4 18 14 24 26 24" stroke="#10162b" stroke-width="5" />
+        <path d="M100 158h42v12h-14a15 15 0 1 1-28-6z" fill="#ff6f52" /><circle cx="114" cy="172" r="5" fill="#10162b" /></>}
+      {kind === 'calendar' && <>
+        <rect x="34" y="42" width="132" height="126" rx="16" fill="#fff" /><path d="M34 74V58a16 16 0 0 1 16-16h100a16 16 0 0 1 16 16v16z" fill="#10162b" />
+        <path d="M66 32v20M134 32v20" stroke="#10162b" stroke-width="9" /><path d="M66 34v14M134 34v14" stroke="#fff" stroke-width="3" />
+        {[0, 1, 2, 3].map((c) => [0, 1].map((r) => <rect x={46 + c * 28} y={86 + r * 24} width="22" height="16" rx="4" fill={['#8ecbff', '#dfe4f2', '#c6b5ff', '#8ecbff', '#dfe4f2', '#8fe0b4', '#dfe4f2', '#8ecbff'][c * 2 + r]} />))}
+        <rect x="46" y="134" width="106" height="24" rx="6" fill="#ff6f52" /><path d="M56 146h60" stroke="#fff" stroke-width="5" /></>}
+      {kind === 'mail' && <>
+        <rect x="32" y="56" width="136" height="96" rx="14" fill="#fff" /><path d="m40 66 60 48 60-48" stroke="#10162b" stroke-width="7" />
+        <circle cx="162" cy="56" r="19" fill="#ff6f52" /><path d="M157 50l6-4v20" stroke="#fff" stroke-width="5" /></>}
+      {kind === 'chat' && <>
+        <path d="M34 46h92a14 14 0 0 1 14 14v36a14 14 0 0 1-14 14H66l-20 18v-18H34a14 14 0 0 1-14-14V60a14 14 0 0 1 14-14z" fill="#fff" /><path d="M40 70h78M40 88h48" stroke="#10162b" stroke-width="7" />
+        <path d="M92 104h74a14 14 0 0 1 14 14v28a14 14 0 0 1-14 14h-8v18l-20-18H92a14 14 0 0 1-14-14v-28a14 14 0 0 1 14-14z" fill="#10162b" />
+        {[106, 129, 152].map((x) => <circle cx={x} cy="132" r="6.5" fill="#ffd45c" />)}</>}
+      {kind === 'phone' && <>
+        <rect x="56" y="22" width="88" height="156" rx="18" fill="#10162b" /><rect x="64" y="34" width="72" height="132" rx="9" fill="#fff" />
+        <rect x="72" y="46" width="44" height="20" rx="8" fill="#dfe4f2" /><rect x="84" y="74" width="44" height="28" rx="8" fill="#ff6f52" /><rect x="72" y="110" width="50" height="20" rx="8" fill="#dfe4f2" />
+        <rect x="72" y="142" width="56" height="14" rx="7" stroke="#10162b" stroke-width="3" /></>}
+      {kind === 'record' && <>
+        <path d="M30 60a10 10 0 0 1 10-10h40l14 16h66a10 10 0 0 1 10 10v76a10 10 0 0 1-10 10H40a10 10 0 0 1-10-10z" fill="#10162b" />
+        <rect x="48" y="76" width="104" height="66" rx="6" fill="#fff" /><path d="M78 94h60M78 110h60M78 126h36" stroke="#10162b" stroke-width="6" />
+        <path d="m57 94 4 4 7-8M57 110l4 4 7-8" stroke="#1d9c62" stroke-width="5" /><path d="M30 92h140v60a10 10 0 0 1-10 10H40a10 10 0 0 1-10-10z" fill="#2c365c" opacity="0" /></>}
+      {kind === 'terminal' && <>
+        <rect x="26" y="42" width="148" height="116" rx="14" fill="#fff" /><path d="M26 66V56a14 14 0 0 1 14-14h120a14 14 0 0 1 14 14v10z" fill="#8fe0b4" />
+        {[42, 56, 70].map((x) => <circle cx={x} cy="54" r="4.5" fill="#10162b" />)}
+        <path d="m42 84 12 10-12 10" stroke="#ff6f52" stroke-width="7" /><path d="M66 104h34" stroke="#10162b" stroke-width="7" /><path d="M42 124h92M42 141h60" stroke="#aeb7d0" stroke-width="7" /></>}
+      {kind === 'home' && <>
+        <path d="M46 92v76h108V92L100 48z" fill="#fff" /><path d="m28 100 72-60 72 60" stroke="#10162b" stroke-width="12" />
+        <rect x="66" y="98" width="68" height="24" rx="6" fill="#10162b" /><rect x="66" y="130" width="68" height="24" rx="6" fill="#10162b" />
+        <g class="blink"><circle cx="78" cy="110" r="4.5" fill="#8fe0b4" /><circle cx="78" cy="142" r="4.5" fill="#ffd45c" /></g><path d="M96 110h26M96 142h26" stroke="#5f6a92" stroke-width="5" /></>}
+      {kind === 'server' && <>
+        {[0, 1, 2].map((i) => <><rect x="36" y={42 + i * 42} width="128" height="34" rx="9" fill={i === 1 ? '#fff' : '#10162b'} /><circle cx="54" cy={59 + i * 42} r="5.5" fill={['#8fe0b4', '#ff6f52', '#8fe0b4'][i]} /><path d={`M76 ${59 + i * 42}h70`} stroke={i === 1 ? '#10162b' : '#7c88b3'} stroke-width="6" /></>)}</>}
+      {kind === 'gym' && <>
+        <path d="M62 100h76" stroke="#10162b" stroke-width="13" /><rect x="44" y="58" width="22" height="84" rx="9" fill="#fff" /><rect x="134" y="58" width="22" height="84" rx="9" fill="#fff" />
+        <rect x="24" y="74" width="16" height="52" rx="7" fill="#10162b" /><rect x="160" y="74" width="16" height="52" rx="7" fill="#10162b" /></>}
+      {kind === 'chart' && <>
+        <rect x="28" y="38" width="144" height="124" rx="16" fill="#fff" /><path d="M58 78c-22-14-10-30 0-20 10-10 22 6 0 20z" fill="#ff6f52" /><path d="M86 62h66" stroke="#10162b" stroke-width="7" />
+        <path d="m44 112 20-8 16 6 20-20 18 14 16-10 20 6" stroke="#ff6f52" stroke-width="6" />
+        {[22, 14, 26, 18, 8, 24].map((h, i) => <rect x={46 + i * 19} y={150 - h} width="12" height={h} rx="3" fill={i === 5 ? '#10162b' : '#8ecbff'} />)}</>}
+      {kind === 'run' && <>
+        <circle cx="146" cy="54" r="18" fill="#ffd45c" /><path d="M0 138 52 74l36 42 32-32 80 62v54H0z" fill="#1d9c62" />
+        <path d="M0 158c60-30 120 20 200-14v56H0z" fill="#10162b" /><path d="M14 180c50-22 100 14 172-8" stroke="#fff" stroke-width="5" stroke-dasharray="14 13" />
+        <path d="M88 62c0-22 32-22 32 0 0 13-16 26-16 26S88 75 88 62z" fill="#ff6f52" /><circle cx="104" cy="61" r="5.5" fill="#fff" /></>}
+      {kind === 'sauna' && <>
+        <path d="M74 66c-10-12 10-18 0-32M100 62c-10-12 10-18 0-32M126 66c-10-12 10-18 0-32" stroke="#fff" stroke-width="8" />
+        {[[66, 92], [90, 86], [114, 87], [136, 93], [78, 104], [102, 102], [126, 104]].map(([x, y]) => <circle cx={x} cy={y} r="13" fill="#66708f" />)}
+        <path d="M46 106h108l-8 62H54z" fill="#10162b" /><path d="M76 152c0-16 14-16 16-32 18 10 32 20 24 32z" fill="#ffd45c" /></>}
+      {kind === 'cool' && <>
+        <path d="M100 34v132M43 67l114 66M157 67 43 133" stroke="#fff" stroke-width="10" /><path d="m84 44 16 14 16-14M84 156l16-14 16 14M46 88l20-8-4-20M154 112l-20 8 4 20M154 88l-20-8 4-20M46 112l20 8-4 20" stroke="#10162b" stroke-width="7" /></>}
+      {kind === 'file' && <>
+        <path d="M52 28h66l34 34v100a12 12 0 0 1-12 12H52a12 12 0 0 1-12-12V40a12 12 0 0 1 12-12z" fill="#fff" /><path d="M118 28v22a12 12 0 0 0 12 12h22z" fill="#10162b" />
+        <path d="m56 112 16-14 14 8 18-26 16 18 16-8" stroke="#ff6f52" stroke-width="7" /><path d="M58 134h76M58 152h46" stroke="#10162b" stroke-width="6" /></>}
+      {kind === 'sort' && <>
+        <path d="M22 100h34M56 100c24 0 18-58 44-58M56 100h44M56 100c24 0 18 58 44 58" stroke="#10162b" stroke-width="6" />
+        <rect x="110" y="22" width="62" height="42" rx="8" fill="#fff" /><path d="m116 30 25 18 25-18" stroke="#10162b" stroke-width="5" />
+        <rect x="110" y="79" width="62" height="42" rx="8" fill="#fff" /><path d="M110 92h62v-5a8 8 0 0 0-8-8h-46a8 8 0 0 0-8 8z" fill="#10162b" /><rect x="120" y="100" width="26" height="12" rx="3" fill="#ff6f52" />
+        <rect x="110" y="136" width="62" height="42" rx="15" fill="#fff" /><rect x="119" y="145" width="44" height="23" rx="11" fill="#10162b" /><circle cx="132" cy="156" r="4.5" fill="#8fe0b4" /><circle cx="150" cy="156" r="4.5" fill="#8fe0b4" /></>}
+      {kind === 'pony' && <>
+        <path d="M66 160c-34-40-34-116 34-116s68 76 34 116" stroke="#10162b" stroke-width="28" />{[[60, 92], [72, 66], [100, 54], [128, 66], [140, 92], [63, 122], [137, 122]].map(([x, y]) => <circle cx={x} cy={y} r="5" fill="#ffd45c" />)}</>}
+      {kind === 'lights' && <>
+        <rect x="30" y="40" width="140" height="120" rx="16" fill="#10162b" />{[62, 100, 138].map((x) => <circle cx={x} cy="74" r="13" fill="#8fe0b4" />)}
+        <path d="M46 126h30l8-22 12 40 10-28 6 10h42" stroke="#ff6f52" stroke-width="7" /></>}
+      {kind === 'range' && <>
+        <path d="M44 160h112" stroke="#10162b" stroke-width="8" /><rect x="52" y="118" width="26" height="38" rx="6" fill="#2f7fd6" /><rect x="88" y="82" width="26" height="74" rx="6" fill="#1d9c62" /><rect x="124" y="42" width="26" height="114" rx="6" fill="#ffd45c" /></>}
+      {kind === 'blocks' && <>
+        <rect x="30" y="104" width="66" height="62" rx="10" fill="#fff" /><rect x="104" y="104" width="66" height="62" rx="10" fill="#10162b" /><rect x="67" y="34" width="66" height="62" rx="10" fill="#ffd45c" />
+        <circle cx="100" cy="135" r="11" fill="#fff" /><circle cx="100" cy="100" r="11" fill="#ffd45c" /></>}
+      {kind === 'feed' && <>
+        <circle cx="62" cy="140" r="15" fill="#fff" /><path d="M48 92a62 62 0 0 1 62 62M48 50a104 104 0 0 1 104 104" stroke="#fff" stroke-width="18" /></>}
+    </svg>
+  )}
+</span>
+<style>
+  .pic { display: grid; place-items: center; width: 100%; aspect-ratio: 1; border-radius: 16%; overflow: hidden; container-type: inline-size; }
+  .sky { background: #8ecbff; } .coral { background: #ff9b85; } .sun { background: #ffd45c; } .mint { background: #8fe0b4; } .lilac { background: #c6b5ff; } .night { background: #2c365c; }
+  svg { width: 88%; height: 88%; }
+  .run svg { width: 100%; height: 100%; }
+  .pic :global(.watch) { width: 66%; }
+  .frame { align-self: end; width: 84%; height: 82%; overflow: hidden; background: #fff; border-radius: 10px 10px 0 0; }
+  .frame i { display: block; height: 14px; background: radial-gradient(circle, #ff6f52 3px, transparent 3.5px) 6px 0 / 12px 14px no-repeat, radial-gradient(circle, #ffd45c 3px, transparent 3.5px) 18px 0 / 12px 14px no-repeat, #10162b; }
+  .frame :global(img) { display: block; width: 100%; height: calc(100% - 14px); object-fit: cover; object-position: top; }
+  .blink { animation: blink 2.6s steps(2, jump-none) infinite; }
+  @keyframes blink { from { opacity: 1; } to { opacity: 0.35; } }
+</style>

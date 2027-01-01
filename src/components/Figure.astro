@@ -1,0 +1,152 @@
+---
+// What a setting does, as a picture. Zones, hill and dim can be tried out; their numbers are the apps' own.
+import Watch from './Watch.astro';
+import heat from '../assets/shots/sauna-cockpit-heat.png';
+interface Props { name: string }
+const { name } = Astro.props;
+// The grades of the drawn hill, in percent.
+const hill = [0, 2, 5, 9, 4, 1, -6, -2, 3, 7, 0];
+---
+<div class="figure">
+  {name === 'zones' && <zone-figure>
+    <div class="try">
+      <label>Threshold pace <input type="text" inputmode="numeric" value="4:00" maxlength="5" aria-label="Threshold pace, minutes and seconds per km" /> /km</label>
+      <label>Model <select><option value="0">80/20 Run</option><option value="1">Joe Friel Run</option><option value="2">CTS Run</option><option value="3">MyProCoach Run</option></select></label>
+    </div>
+    <div class="zones" aria-live="polite"></div>
+  </zone-figure>}
+
+  {name === 'hill' && <hill-figure>
+    <div class="try"><label>Switch at <input type="range" min="1" max="10" value="3" /> <output>3 %</output></label></div>
+    <svg viewBox="0 0 660 190" role="img" aria-label="A hilly run. Pace on the flat and downhill, grade-adjusted pace on the steeper climbs" data-grades={JSON.stringify(hill)}></svg>
+    <p class="key"><i class="pace"></i> pace <i class="gap"></i> grade-adjusted pace</p>
+  </hill-figure>}
+
+  {name === 'phases' && <div class="bar">
+    {[1, 2, 3].map((r) => <><span class="hot" style="flex:12">{r === 1 ? 'Heat 12 min' : '12'}</span><span class="cold" style="flex:15">{r === 1 ? 'Cool-down 15 min' : '15'}</span></>)}
+  </div>}
+
+  {name === 'temperature' && <div class="scale">
+    <div class="ramp"></div>
+    {([[42, 'two buzzes', 'cover the watch'], [44, 'long, short, long', 'leave']] as const).map(([t, how, what], i) => <div class:list={['tick', `t${i}`]} style={`left:${((t - 34) / 14) * 100}%`}><b>{t} °C</b><span>{what}{how && <small>{how}</small>}</span></div>)}
+  </div>}
+
+  {name === 'dim' && <dim-figure>
+    <div class="dimwatch"><Watch src={heat} alt="Sauna Cockpit at the chosen brightness" /></div>
+    <fieldset><legend>Between button presses</legend>
+      {[['1', 'Normal'], ['0.4', 'Dim, 40 %'], ['0.3', 'Dim, 30 %'], ['0.2', 'Dim, 20 %'], ['0.1', 'Dim, 10 %']].map(([v, l]) => <label><input type="radio" name="dim" value={v} checked={v === '0.3'} /> {l}</label>)}
+    </fieldset>
+  </dim-figure>}
+
+  {name === 'record' && <table>
+    <thead><tr><td></td><th>Other</th><th>Meditation</th></tr></thead>
+    <tbody><tr><th>Calories</th><td class="yes">counted</td><td>none</td></tr><tr><th>Stress during the session</th><td>not measured</td><td class="yes">measured</td></tr><tr><th>Body Battery</th><td>the sauna’s stress stays out</td><td>the sauna’s stress counts</td></tr></tbody>
+  </table>}
+
+  {name === 'morning' && <div class="day">
+    <div class="bar"><span class="night" style="flex:5">never</span><span class="often" style="flex:6">your setting</span><span class="calm" style="flex:12">every 2 hours</span><span class="night" style="flex:1"></span></div>
+    <div class="hours">{[0, 5, 11, 23].map((h) => <span style={`left:${(h / 24) * 100}%`}>{h}:00</span>)}</div>
+  </div>}
+
+  {name === 'keep' && <div class="bar">
+    <span class="hot" style="flex:3">on the watch only</span><span class="often" style="flex:7">uploaded, still to play: 7 days</span><span class="calm" style="flex:4">on your server</span>
+  </div>}
+</div>
+
+<script>
+  const clock = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+  // Percent of threshold pace, names and colours as in the app's AppConfig.mc and ZoneColor.mc.
+  const of7 = ['#AAAAAA', '#3B82F6', '#00CCCC', '#22C55E', '#F59E0B', '#FF8800', '#FF3333'];
+  const of5 = ['#AAAAAA', '#00AAFF', '#00CC00', '#FFAA00', '#FF3333'];
+  const models = [
+    { at: [76, 87, 93, 100, 102, 115], names: ['1', '2', 'X', '3', 'Y', '4', '5'], colors: ['#AAAAAA', '#00AAFF', '#99AACC', '#00CC00', '#CCAA99', '#FFAA00', '#FF3333'] },
+    { at: [77.5, 87.7, 94.3, 100, 103.4, 111.5], names: ['1', '2', '3', '4', '5', '6', '7'], colors: of7 },
+    { at: [72, 91, 97, 102], names: ['1', '2', '3', '4', '5'], colors: of5 },
+    { at: [80, 90, 95, 100], names: ['1', '2', '3', '4', '5'], colors: of5 },
+  ];
+  customElements.define('zone-figure', class extends HTMLElement {
+    connectedCallback() {
+      const pace = this.querySelector('input')!, model = this.querySelector('select')!, out = this.querySelector('.zones')!;
+      const draw = () => {
+        const m = pace.value.trim().match(/^(\d{1,2}):([0-5]\d)$/);
+        const t = m ? +m[1] * 60 + +m[2] : 0;
+        pace.setAttribute('aria-invalid', String(!t));
+        if (!t) { out.replaceChildren(Object.assign(document.createElement('p'), { textContent: 'Write it as minutes:seconds, for example 4:00.' })); return; }
+        const { at, names, colors } = models[+model.value];
+        const edge = at.map((p) => Math.floor((t * 100) / p + 0.5));
+        out.replaceChildren(...names.map((n, i) => {
+          const row = document.createElement('div'), b = document.createElement('b'), s = document.createElement('span');
+          b.textContent = n;
+          b.style.background = colors[i];
+          s.textContent = i === 0 ? `slower than ${clock(edge[0])}` : i === names.length - 1 ? `faster than ${clock(edge[i - 1])}` : `${clock(edge[i - 1])} to ${clock(edge[i])}`;
+          row.append(b, s);
+          return row;
+        }));
+      };
+      pace.addEventListener('input', draw);
+      model.addEventListener('change', draw);
+      draw();
+    }
+  });
+  customElements.define('hill-figure', class extends HTMLElement {
+    connectedCallback() {
+      const range = this.querySelector('input')!, out = this.querySelector('output')!, svg = this.querySelector('svg')!;
+      const grades: number[] = JSON.parse(svg.dataset.grades!);
+      const draw = () => {
+        const limit = +range.value;
+        out.textContent = `${limit} %`;
+        // Back to pace only well below the limit, as in the app's PowerSwitch.mc.
+        const back = limit - Math.max(1, limit / 2);
+        let y = 140, x = 0, html = '', climb = false;
+        for (const g of grades) {
+          const to = y - g * 4.4;
+          if (g >= limit) climb = true; else if (g <= back) climb = false;
+          html += `<path d="M${x} ${y}L${x + 60} ${to}V190H${x}z" fill="${climb ? '#ff9b85' : '#8ecbff'}"/><path d="M${x} ${y}L${x + 60} ${to}" stroke="var(--ink)" stroke-width="5" stroke-linecap="round"/><text x="${x + 30}" y="180" text-anchor="middle" font-size="17" font-weight="600" fill="#10162b">${g} %</text>`;
+          x += 60; y = to;
+        }
+        svg.innerHTML = html;
+      };
+      range.addEventListener('input', draw);
+      draw();
+    }
+  });
+  customElements.define('dim-figure', class extends HTMLElement {
+    connectedCallback() {
+      const img = this.querySelector('img')!;
+      const set = () => (img.style.filter = `brightness(${this.querySelector<HTMLInputElement>('input:checked')!.value})`);
+      this.addEventListener('change', set);
+      set();
+    }
+  });
+</script>
+
+<style>
+  .figure { margin-top: 16px; }
+  zone-figure, hill-figure { display: block; }
+  .try { display: flex; flex-wrap: wrap; gap: 10px 28px; margin-bottom: 16px; font-weight: 600; }
+  .try label { display: inline-flex; align-items: center; gap: 10px; }
+  input[type='text'], select { font: inherit; color: var(--ink); background: var(--bg); border: 2px solid var(--ink); border-radius: 10px; min-height: 44px; padding: 4px 12px; }
+  input[type='text'] { width: 82px; text-align: center; }
+  input[type='text'][aria-invalid='true'] { border-color: #ff6f52; }
+  input[type='range'] { width: min(260px, 44vw); accent-color: #ff6f52; height: 44px; }
+  .zones { display: grid; grid-template-columns: repeat(auto-fit, minmax(84px, 1fr)); gap: 8px; }
+  .zones :global(b) { display: grid; place-items: center; height: 46px; border-radius: 10px; color: #10162b; font-size: 1.15rem; }
+  .zones :global(span) { display: block; text-align: center; font-size: 0.92rem; margin-top: 5px; line-height: 1.3; }
+  hill-figure svg { display: block; width: 100%; border-radius: 14px; background: var(--tint); }
+  .key { display: flex; align-items: center; gap: 8px; margin-top: 10px; font-size: 0.95rem; }
+  .key i { width: 18px; height: 18px; border-radius: 5px; background: #8ecbff; } .key .gap { background: #ff9b85; margin-left: 16px; }
+  .bar { display: flex; gap: 4px; }
+  .bar span { min-height: 54px; display: grid; place-items: center; text-align: center; padding: 4px 6px; border-radius: 10px; color: #10162b; font-weight: 620; font-size: 0.92rem; line-height: 1.2; background: #8ecbff; overflow-wrap: anywhere; }
+  .bar .hot { background: #ff9b85; } .bar .often { background: #ffd45c; } .bar .night { background: #2c365c; color: #fff; }
+  .hours { position: relative; height: 26px; font-size: 0.88rem; margin-top: 4px; } .hours span { position: absolute; } .hours span:last-child { translate: -50% 0; }
+  .scale { position: relative; height: 92px; }
+  .ramp { height: 30px; border-radius: 10px; background: linear-gradient(90deg, #8fe0b4 57.14%, #ffd45c 57.14% 71.43%, #ff6f52 71.43%); }
+  .tick { position: absolute; top: 0; border-left: 3px solid var(--ink); padding: 34px 0 0 8px; line-height: 1.25; font-size: 0.92rem; }
+  .tick b { display: block; } .tick small { display: block; color: var(--soft); font-size: 0.86rem; }
+  .t0 { translate: -100% 0; border-left: 0; border-right: 3px solid var(--ink); padding: 34px 8px 0 0; text-align: right; }
+  .t1 { height: 82px; } 
+  dim-figure { display: flex; flex-wrap: wrap; align-items: center; gap: 20px 36px; } .dimwatch { width: 210px; }
+  fieldset { border: 0; margin: 0; padding: 0; } legend { font-weight: 640; padding: 0; margin-bottom: 4px; }
+  fieldset label { display: flex; align-items: center; gap: 10px; min-height: 36px; } input[type='radio'] { width: 20px; height: 20px; accent-color: #ff6f52; margin: 0; }
+  table { border-collapse: collapse; width: 100%; font-size: 0.95rem; } th, td { overflow-wrap: anywhere; } th, td { text-align: left; padding: 10px 12px 10px 0; border-bottom: 1px solid var(--line); font-weight: 400; vertical-align: top; } thead th { font-weight: 700; } tbody th { color: var(--soft); } .yes { font-weight: 660; }
+</style>

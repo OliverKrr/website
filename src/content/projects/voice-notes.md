@@ -6,13 +6,46 @@ order: 2
 repo: https://github.com/OliverKrr/voice-notes
 docs: https://raw.githubusercontent.com/OliverKrr/voice-notes/main/README.md
 store: https://apps.garmin.com/apps/e931390f-b18c-4461-b535-8c3c7205a479
-language: Monkey C and Python
 shape: watch
+pic: "watch:voice-notes-recording"
 shots:
   - { src: ../../assets/shots/voice-notes-recording.png, alt: "The watch while recording: a red button with 0:38, and the keys to save, pause or discard" }
   - { src: ../../assets/shots/voice-notes-uploaded.png, alt: "The watch after the upload: all uploaded, three notes" }
   - { src: ../../assets/shots/voice-notes-note-playback.png, alt: "A note on the watch, ready to play" }
-flow: [Watch, Your server, "Mail, calendar or agent"]
+flow:
+  - { pic: "watch:voice-notes-recording", label: "You speak", gives: "audio", text: "Without a phone nearby, it waits." }
+  - { pic: transcribe, label: "Your server writes", gives: "text", text: "With the Whisper service you choose." }
+  - { pic: sort, label: "The first word sorts it", text: "To mail, calendar, an agent, or just your page." }
+screens:
+  - title: While recording
+    src: ../../assets/shots/voice-notes-recording.png
+    alt: "The watch while recording: a red button with 0:38, and the keys to save, pause or discard"
+    marks:
+      - { x: 50, y: 17, text: "**Recorded time**. Pauses do not count" }
+      - { x: 76, y: 29, text: "**Save**: START, or tap the check" }
+      - { x: 19, y: 50, text: "**Pause** and go on: UP, or tap" }
+      - { x: 76, y: 70.5, text: "**Discard**: BACK or DOWN. It asks first" }
+  - title: After the upload
+    src: ../../assets/shots/voice-notes-uploaded.png
+    alt: "The watch after the upload: all uploaded, three notes"
+    marks:
+      - { x: 27, y: 40, text: "START records the next note" }
+      - { x: 17, y: 67, text: "The server has confirmed **every note**" }
+      - { x: 15, y: 79, text: "The way it took" }
+      - { x: 21, y: 89, text: "Notes still on the watch, to play again" }
+keys:
+  - { key: START, does: "Record and save; on a note, play" }
+  - { key: "UP / DOWN", does: "Pause and discard while recording, else step through your notes" }
+  - { key: BACK, does: "Leave. A paused note waits for you" }
+  - { key: "MENU (hold UP)", does: "Upload now, settings, delete" }
+where: "In the Garmin Connect app; most are also on the watch under MENU, Settings."
+settings:
+  - { name: "Upload URL and token", default: "empty", text: "The address of your server and its key. Both are on your notes page under Watch setup. Until they are set, notes stay on the watch." }
+  - { name: "Keep uploaded notes", default: "7 days", text: "How long you can still play a note on the watch after the server has it. 0 deletes it right away.", figure: keep }
+  - { name: "Watch space for notes", default: "1024 KB", text: "When the notes need more than this, the oldest uploaded ones go first. A note that was not uploaded is never removed by itself." }
+  - { name: "Longest note", default: "10 minutes", text: "The recording stops and is saved after this time, so a forgotten one does not fill the watch. Up to 30 minutes." }
+  - { name: "Retry waiting notes", default: "15 minutes", text: "How often the watch tries again in the background when there was no connection. 5 to 60; shorter is sooner and uses more battery." }
+  - { name: "Upload piece size", default: "16 KB", text: "A recording travels in pieces. Smaller ones get through a weak connection more easily, larger ones are done sooner." }
 needs: [A Garmin watch with a microphone and Connect IQ 6.0.3, "A host that runs Docker and is reachable over HTTPS", "An API key for a Whisper endpoint"]
 prompt: "help me run my own voice-notes server and connect the watch app to it. Ask first where I can run Docker and how I publish it over HTTPS."
 goesWith:
@@ -21,25 +54,16 @@ goesWith:
   - { id: coaching-mcp, why: "Notes land in the coaching journal your chat assistant reads." }
 ---
 
-Voice Notes has two halves: an app that records on the watch, and a small server you run yourself that turns the recording into text. The store app needs the server. Without one, notes stay on the watch, where you can still play them.
+## Say where it goes
 
-## The first word is the address
-
-Say "Work: send the offer on Monday" and the note goes to your work mail. "Appointment: dentist on Friday at ten" becomes a calendar entry. Without such a word it simply waits on your page. You choose the words.
-
-## Nothing gets lost on the way
-
-A note leaves the watch only after the server confirms the whole recording. Without a phone nearby it waits and tries again later.
-
-## Who hears it
-
-Your server keeps the notes. The audio goes to the transcription service you choose, which can be any with an OpenAI-compatible Whisper API. I run no server for other people's notes.
+"Work: send the offer on Monday" goes to your work mail. "Appointment: dentist on Friday at ten" becomes a calendar entry. "Coach: my calf is tight" reaches your coach. You choose the words, and a note without one simply waits on your page.
 
 ## Set it up
 
-1. Start the container and keep the two secrets it is given.
-2. Put a reverse proxy with a login in front of it.
-3. Install the watch app, then enter the upload address and the token in its settings.
-4. Record something.
+The watch app needs a server of your own; I run none for other people's notes.
 
-The README has each command, and a proxy example to copy.
+1. Start the container and put a proxy with a login in front of it.
+2. Install the watch app, then enter the upload address and token.
+3. Record something.
+
+The README has each command, or let your assistant do it with the prompt on this page.

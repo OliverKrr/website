@@ -16,7 +16,9 @@ customer context. `just ci` catches addresses, not meaning.
 | --- | --- |
 | A project page | `src/content/projects/<id>.md`; the frontmatter is checked by `src/content.config.ts` |
 | A post | `src/content/posts/<id>.mdx`; the newest three stand on the start page |
-| The lap on the start page | `src/data/lap.ts` (words), `src/components/Lap.astro` (track, runner) |
+| The lap on the start page | `src/data/lap.ts`, drawn by `src/components/Flow.astro` like every other flow |
+| The pictures | `src/components/Pic.astro`: one drawing per thing (agent, calendar, mail …), or a real screenshot as `watch:<shot>` / `page:<shot>` |
+| A watch app's screen guide, buttons and settings | the frontmatter of its page; the pictures of what a setting does are in `src/components/Figure.astro` |
 | The picker "Take only the parts you need" | `src/data/kit.ts`: wishes, and how two parts connect |
 | Colours, type, buttons | `src/styles/global.css` |
 | For assistants | `/llms.txt` and `/projects/<id>.md`, made from the same content |
@@ -29,8 +31,11 @@ A new project: its `.md`, a wish in `kit.ts`, a link there if it connects to ano
   shows, copy the new one here.
 - **Claims come from the repos.** Read the project's README before changing what a page says about it. What Oliver thinks
   or did is his to say: ask, or leave it out.
-- **Motion explains something.** The runner carries what is really handed on. Everything stands still with
-  `prefers-reduced-motion`, and the lap has a pause button.
-- **The look:** a running track. Blue, white lanes, volt yellow only for what moves or is switched on.
+- **Pictures before text** (Oliver, 2027-01-01). Every step, part and post has a picture beside it, and a flow shows all its steps at once:
+  nothing to wait for, nothing that disappears. Write one short line where a picture needs words.
+- **Motion explains something.** The dot carries what is handed on. Everything stands still with `prefers-reduced-motion`.
+- **The look:** coloured tiles with flat drawings in dark blue and white. A thing keeps its tile colour everywhere. Coral marks what moves or is numbered.
+- **Settings come from the app.** When a watch app gains, drops or changes a setting, its page here changes in the same piece of work:
+  compare with `settings.xml` and `properties.xml`, and for the zone and hill pictures with `AppConfig.mc`, `ZoneColor.mc`, `PowerSwitch.mc`.
 - **`SITE_URL`** is the public address at build time. Without it every page says `noindex`.
 - New packages wait three days after their release (`.npmrc`).
