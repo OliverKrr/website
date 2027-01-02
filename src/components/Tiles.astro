@@ -1,0 +1,18 @@
+---
+// Pictures side by side in a post, one short line under each. mark: "yes" or "no" puts a tick or a cross on the picture.
+import Pic from './Pic.astro';
+interface Tile { pic: string; label: string; text?: string; mark?: 'yes' | 'no' }
+interface Props { items: readonly Tile[] }
+const { items } = Astro.props;
+---
+<ul class="tiles" style={`--n:${items.length}`}>
+  {items.map((t) => <li><span class="top"><Pic name={t.pic} />{t.mark && <b class={t.mark} role="img" aria-label={t.mark === 'yes' ? 'Yes' : 'No'}>{t.mark === 'yes' ? '✓' : '×'}</b>}</span><strong>{t.label}</strong>{t.text && <span>{t.text}</span>}</li>)}
+</ul>
+<style>
+  .tiles { list-style: none; margin-block: 1.8em !important; padding: 0 !important; display: grid; grid-template-columns: repeat(var(--n), minmax(0, 210px)); gap: 22px clamp(14px, 3vw, 30px); }
+  li { margin: 0 !important; display: grid; gap: 4px; align-content: start; line-height: 1.35; }
+  .top { position: relative; display: block; margin-bottom: 8px; }
+  .top b { position: absolute; right: -6px; bottom: -6px; width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center; font-size: 1.5rem; line-height: 1; color: var(--navy); background: var(--mint); border: 4px solid var(--bg); } .top .no { background: var(--signal); }
+  strong { font-weight: 680; } li > span:last-child:not(.top) { color: var(--soft); font-size: 0.95rem; }
+  @media (max-width: 520px) { .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+</style>

@@ -7,6 +7,7 @@ pics: [blocks, calendar, server]
 about: { agent-homelab: text }
 ---
 import Flow from '../../components/Flow.astro';
+import Tiles from '../../components/Tiles.astro';
 
 "Always update at once" is good advice until the update itself is the attack. Somebody takes over a maintainer's account, publishes a version with a surprise in it, and every computer that updates at once has it.
 
@@ -43,6 +44,17 @@ Container images need it too. Watchtower, for example, has `WATCHTOWER_COOLDOWN_
 
 They wait as well, and that is the price. So one exception: a fix may go in after 24 hours if a scanner confirms that it closes the hole and brings no new critical one, and if the service is healthy after the swap. If not, the old version comes back.
 
+<Flow small steps={[
+  { pic: 'lights', label: 'A scanner confirms the fix', gives: '24 hours' },
+  { pic: 'release', label: 'The new version goes in', gives: 'healthy?' },
+  { pic: 'check', label: 'It stays, or the old one returns' },
+]} />
+
 An AI model may look at the change too, but it can only say no. What gets updated is fixed before the model reads anything, so a poisoned web page cannot talk it into more.
+
+<Tiles items={[
+  { pic: 'agent', label: '“No, wait”', text: 'the model may say this', mark: 'yes' },
+  { pic: 'blocks', label: '“Update this too”', text: 'it cannot say this', mark: 'no' },
+]} />
 
 The details are in the [supply-chain lessons of agent-homelab](https://github.com/OliverKrr/agent-homelab/blob/main/docs/lessons/supply-chain.md).

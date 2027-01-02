@@ -22,6 +22,7 @@ customer context. `just ci` catches addresses, not meaning.
 | The lap on the start page | `src/data/lap.ts`, drawn by `src/components/Flow.astro` like every other flow |
 | The pictures | `src/components/Pic.astro`: one drawing per thing (agent, calendar, mail …), or a real screenshot as `watch:<shot>` / `page:<shot>` / `phone:<shot>` |
 | A watch app's screen guide, buttons and settings | the frontmatter of its page; the pictures of what a setting does are in `src/components/Figure.astro` |
+| Pictures inside a post | `src/components/Tiles.astro`: pictures side by side, with a tick or a cross if wanted; `Flow` for steps, `Figure` for bars and tables. Use one wherever a section explains something |
 | The picker "Take only the parts you need" | `src/data/kit.ts`: wishes, and how two parts connect |
 | Colours, type, buttons | `src/styles/global.css` |
 | For assistants | `/llms.txt` and `/projects/<id>.md`, made from the same content |

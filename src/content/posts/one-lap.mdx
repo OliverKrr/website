@@ -6,6 +6,8 @@ pics: ["watch:voice-notes-recording", agent, calendar]
 about: { voice-notes: flow, coach-glance: flow, coachctl: flow }
 ---
 import Flow from '../../components/Flow.astro';
+import Tiles from '../../components/Tiles.astro';
+import Figure from '../../components/Figure.astro';
 import { lap } from '../../data/lap';
 
 You are four kilometres into a run and your calf feels tight. You could remember it until you are home, or you could say it.
@@ -16,9 +18,19 @@ You are four kilometres into a run and your calf feels tight. You could remember
 
 Press START in Voice Notes and talk. Press it again to save. The watch sends the recording through the phone in small parts, and keeps it until the server confirms that every part has arrived. Without a phone nearby the note waits on the watch.
 
+<Tiles items={[
+  { pic: 'watch:voice-notes-recording', label: 'Talk' },
+  { pic: 'watch:voice-notes-uploaded', label: 'Every part arrived' },
+]} />
+
 ## 2. A server turns it into text
 
 The [voice-notes](/projects/voice-notes/) server joins the parts and sends the audio to a Whisper service you choose; mine is [Scaleway](https://www.scaleway.com/en/generative-apis/), which runs in Paris. Then it looks at the first words. "Coach: my calf is tight today" goes to the coach. The word has to come near the start, so mentioning your coach later in a sentence sends nothing.
+
+<Tiles items={[
+  { pic: 'agent', label: '“Coach: my calf is tight today”', text: 'goes to the coach', mark: 'yes' },
+  { pic: 'file', label: '“I should ask my coach”', text: 'stays a note', mark: 'no' },
+]} />
 
 If you began from "Talk to coach" in [Coach Glance](/projects/coach-glance/), the note is already addressed and you can say whatever you like.
 
@@ -28,6 +40,11 @@ Where it lands depends on the coach you use:
 
 - With [coachctl](/projects/coachctl/), it is a small text file in a folder. The agent reads it at its next session.
 - With [coaching-mcp](/projects/coaching-mcp/), it is an entry in the journal. Your chat assistant sees it when the next conversation starts.
+
+<Tiles items={[
+  { pic: 'file', label: 'coachctl', text: 'a text file in a folder' },
+  { pic: 'chat', label: 'coaching-mcp', text: 'an entry in the journal' },
+]} />
 
 This is the slow part of the lap, on purpose. Nobody answers while you run. The note is there when the plan is made.
 
@@ -49,6 +66,8 @@ It is an ordinary calendar note. You can read it on the website, change it, or w
 ## 5. The watch shows it
 
 Between 5:00 and 11:00 Coach Glance looks for the note every half hour. You see the headline, the status and the range.
+
+<Figure name="morning" />
 
 ## Use less than all of it
 

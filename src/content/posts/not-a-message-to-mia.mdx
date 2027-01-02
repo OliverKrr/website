@@ -7,6 +7,8 @@ pics: ["watch:voice-notes-recording", sort, mail]
 about: { voice-notes: flow }
 ---
 import Flow from '../../components/Flow.astro';
+import Tiles from '../../components/Tiles.astro';
+import Figure from '../../components/Figure.astro';
 
 [Voice Notes](/projects/voice-notes/) looks at the first words of a note to decide where it goes. "Work: send the offer" becomes a mail to work. Then people could add words of their own, and the obvious word for a person is their name.
 
@@ -20,7 +22,12 @@ import Flow from '../../components/Flow.astro';
 
 If the sorter misses a word, the note waits on your page and costs one tap. If it finds a word that was not meant, the mail is gone. So the two are not worth the same.
 
-For words people add themselves, a match now needs a pause after the word, which the transcript shows as a full stop, comma or colon. "Mia: dinner is at seven" goes out. "Mia has a birthday" stays.
+For words people add themselves, a match now needs a pause after the word, which the transcript shows as a full stop, comma or colon.
+
+<Tiles items={[
+  { pic: 'mail', label: '“Mia: dinner is at seven”', text: 'A pause after the name. It goes out.', mark: 'yes' },
+  { pic: 'home', label: '“Mia has a birthday”', text: 'No pause. It stays with me.', mark: 'no' },
+]} />
 
 ## "Next Tuesday" is hard
 
@@ -28,8 +35,15 @@ A note that starts with "Appointment" becomes a calendar entry. A language model
 
 The model was doing the sums itself. Now it gets a table of the next 21 days with their weekdays and only has to look one up. Code checks the weekday afterwards.
 
+<Figure name="lookup" />
+
 ## Leave it empty
 
 "Task: send the invoice" came back with a due date nobody had said. The form had a field for a date, so the model filled it in.
+
+<Tiles items={[
+  { pic: 'calendar', label: 'A date nobody said', text: 'looks right, is wrong', mark: 'no' },
+  { pic: 'chat', label: '“No time found”', text: 'asks, and you answer', mark: 'yes' },
+]} />
 
 Two rules help: nothing may be added that is not in the note, and an appointment without a time is refused with "no time found". A question is better than a wrong entry that looks right.

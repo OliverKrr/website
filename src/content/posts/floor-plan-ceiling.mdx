@@ -5,6 +5,8 @@ date: 2027-01-01
 pics: ["watch:coach-glance-today", range, run]
 about: { coach-glance: screen }
 ---
+import Flow from '../../components/Flow.astro';
+import Figure from '../../components/Figure.astro';
 import { Image } from 'astro:assets';
 import today from '../../assets/shots/coach-glance-today.png';
 
@@ -17,6 +19,8 @@ So the note that [Coach Glance](/projects/coach-glance/) shows has three lines i
 - **Floor** is the least that still counts. On a bad day you do this and go home without guilt.
 - **Plan** is what was meant for today.
 - **Ceiling** is the most a good day allows, with its condition. "Only if resting heart rate is below 46" is easier to obey than "listen to your body".
+
+<Figure name="range" />
 
 ## The format
 
@@ -36,6 +40,12 @@ Keep the first two reps boring.
 `status` is green, amber or red. Up to three `option` lines offer something else. Every line is optional.
 
 ## Why a calendar note
+
+<Flow small steps={[
+  { pic: 'chat', label: 'A person, a script or an assistant', gives: 'writes' },
+  { pic: 'calendar', label: 'The note in your calendar', gives: 'is read by' },
+  { pic: 'watch:coach-glance-today', label: 'Your watch' },
+]} />
 
 Anything that can write to the calendar can be the coach: a person, a script, a chat assistant or a coding agent. The watch never needs to know which. And when the watch is charging, the same note is on the website.
 

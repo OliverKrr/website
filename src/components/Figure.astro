@@ -48,6 +48,32 @@ const hill = [0, 2, 5, 9, 4, 1, -6, -2, 3, 7, 0];
     <div class="hours">{[0, 5, 11, 23].map((h) => <span style={`left:${(h / 24) * 100}%`}>{h}:00</span>)}</div>
   </div>}
 
+  {name === 'login' && <div class="rows">
+    <b>Access token</b><div class="bar">{Array.from({ length: 6 }, () => <span class="calm" style="flex:1 1 0">↻</span>)}<span class="hot" style="flex:2.4 1 0">refused</span></div>
+    <b>Sign-in</b><div class="bar"><span class="often" style="flex:6 1 0">about 30 days</span><span class="hot" style="flex:2.4 1 0">over</span></div>
+  </div>}
+
+  {name === 'warm' && <div class="rows">
+    <b>On the wall</b><div class="bar"><span class="hot" style="flex:85">85 °C, the air</span><i style="flex:15"></i></div>
+    <b>On the watch</b><div class="bar"><span class="often" style="flex:48">48 °C, near its battery</span><i style="flex:52"></i></div>
+  </div>}
+
+  {name === 'memory' && <div class="rows">
+    <b>Memory</b><div class="bar"><span class="night" style="flex:57">in use</span><span class="calm" style="flex:43">43 % “available”</span></div>
+    <b>Swap</b><div class="bar"><span class="hot" style="flex:1">full</span></div>
+  </div>}
+
+  {name === 'range' && <div class="rows">
+    <b>Bad night</b><div class="bar"><span class="calm" style="flex:3">Floor: 30' easy</span><i style="flex:7"></i></div>
+    <b>As expected</b><div class="bar"><span class="often" style="flex:7">Plan: 5x1 km @ 4:05</span><i style="flex:3"></i></div>
+    <b>Great day</b><div class="bar"><span class="hot" style="flex:10">Ceiling: +2 reps, only if RHR &lt; 46</span></div>
+  </div>}
+
+  {name === 'lookup' && <table>
+    <thead><tr><th>Date</th><th>Weekday</th><th></th></tr></thead>
+    <tbody>{[['17 Oct', 'Saturday', 'today'], ['18 Oct', 'Sunday', ''], ['19 Oct', 'Monday', ''], ['20 Oct', 'Tuesday', '← “next Tuesday”'], ['21 Oct', 'Wednesday', '']].map(([d, w, n]) => <tr class:list={[n.startsWith('←') && 'found']}><td>{d}</td><td>{w}</td><td>{n}</td></tr>)}<tr><td>…</td><td>21 days in all</td><td></td></tr></tbody>
+  </table>}
+
   {name === 'keep' && <div class="bar">
     <span class="hot" style="flex:3">on the watch only</span><span class="often" style="flex:7">uploaded, still to play: 7 days</span><span class="calm" style="flex:4">on your server</span>
   </div>}
@@ -138,6 +164,8 @@ const hill = [0, 2, 5, 9, 4, 1, -6, -2, 3, 7, 0];
   .bar { display: flex; gap: 4px; }
   .bar span { min-height: 54px; display: grid; place-items: center; text-align: center; padding: 4px 6px; border-radius: 10px; color: var(--navy); font-weight: 620; font-size: 0.92rem; line-height: 1.2; background: var(--sky); overflow-wrap: anywhere; }
   .bar .hot { background: var(--coral); } .bar .often { background: var(--sun); } .bar .night { background: var(--night); color: #fff; }
+  .rows { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 10px 16px; align-items: center; } .rows .bar .calm { background: var(--mint); } .found td { background: var(--sun); color: var(--navy); font-weight: 680; }
+  @media (max-width: 520px) { .rows { grid-template-columns: minmax(0, 1fr); gap: 6px; } .rows .bar + b { margin-top: 10px; } }
   .hours { position: relative; height: 26px; font-size: 0.88rem; margin-top: 4px; } .hours span { position: absolute; } .hours span:last-child { translate: -50% 0; }
   .scale { position: relative; height: 92px; }
   .ramp { height: 30px; border-radius: 10px; background: linear-gradient(90deg, var(--mint) 57.14%, var(--sun) 57.14% 71.43%, var(--signal) 71.43%); }

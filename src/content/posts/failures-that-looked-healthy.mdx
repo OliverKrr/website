@@ -5,6 +5,9 @@ date: 2027-01-01
 pics: [lights, home, agent]
 about: { agent-homelab: text }
 ---
+import Tiles from '../../components/Tiles.astro';
+import Flow from '../../components/Flow.astro';
+import Figure from '../../components/Figure.astro';
 
 A crash is easy. You get a message, you read it, you fix it. Running [agents on a small computer at home](/projects/agent-homelab/) taught me to worry about the other kind.
 
@@ -12,11 +15,19 @@ A crash is easy. You get a message, you read it, you fix it. Running [agents on 
 
 An agent works for a month and then stops with "You must be logged in". The login had been refreshed all along, so why?
 
-The refresh token behind it lives for about 30 days from the sign-in, and refreshing the short-lived access token does not extend it. The remedy is to watch that date and warn a week before.
+The refresh token behind it lives for about 30 days from the sign-in, and refreshing the short-lived access token does not extend it. <Figure name="login" />
+
+The remedy is to watch that date and warn a week before.
 
 ## Two runs that refresh in the same second
 
 Two scheduled runs start together. Both find the access token expired, and both refresh it with the same refresh token. The first succeeds and uses the token up. The second is refused, and now the login is dead for every process that shares it, the long-running server included. That one carries on from memory until its next restart, which hides the cause.
+
+<Tiles items={[
+  { pic: 'agent', label: 'Run 1 refreshes', text: 'and uses the token up', mark: 'yes' },
+  { pic: 'agent', label: 'Run 2 is refused', text: 'same token, a moment later', mark: 'no' },
+  { pic: 'server', label: 'The server carries on', text: 'from memory, until its restart', mark: 'no' },
+]} />
 
 Each long-running server now has a login of its own, and scheduled runs do not start at the same moment.
 
@@ -24,14 +35,28 @@ Each long-running server now has a login of its own, and scheduled runs do not s
 
 `systemctl is-active` says `activating`. That reads like a slow start. In fact the agent exits at once, because nobody ever confirmed that it may trust its working directory, and systemd starts it again a minute later, forever. Only the log names the reason.
 
+<Flow small steps={[
+  { pic: 'server', label: 'systemd starts it', gives: '“activating”' },
+  { pic: 'agent', label: 'May I trust this folder?', gives: 'no answer' },
+  { pic: 'terminal', label: 'It exits', gives: 'a minute' },
+  { pic: 'server', label: 'systemd starts it again' },
+]} />
+
 ## 43 % of memory free, and nothing responds
 
 `free` shows plenty of memory available. Sessions time out, and the disk reads 80 MB/s without a pause.
+
+<Figure name="memory" />
 
 The swap was full. With nowhere to put idle memory, the kernel throws out the code of running programs and reads it back moments later. It counts that code as available, so every check built on the number stays calm. The fill level of the swap, together with the time programs wait for memory, tells the truth.
 
 ## What they have in common
 
 Each time, something reported a state that was true and useless. The check that helps asks for the result: did the login survive, did the agent answer, did the file arrive?
+
+<Tiles items={[
+  { pic: 'lights', label: 'Ask for the state', text: 'running, refreshed, 43 % free', mark: 'no' },
+  { pic: 'check', label: 'Ask for the result', text: 'it answered, the file arrived', mark: 'yes' },
+]} />
 
 These and many more are in the [lessons of agent-homelab](https://github.com/OliverKrr/agent-homelab/tree/main/docs/lessons), each with what you see, why it happens and what to do.

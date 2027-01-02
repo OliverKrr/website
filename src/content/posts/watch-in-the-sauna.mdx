@@ -7,8 +7,11 @@ pics: ["watch:sauna-cockpit-heat", sauna, cool]
 about: { sauna-cockpit: settings }
 ---
 import Figure from '../../components/Figure.astro';
+import Tiles from '../../components/Tiles.astro';
 
 The thermometer on the wall says 85 °C, the watch says 48. Neither is broken.
+
+<Figure name="warm" />
 
 ## It measures itself
 
@@ -34,3 +37,8 @@ Garmin's advice is to leave the watch outside, and a sauna is hotter than any of
 ## If you wear it anyway
 
 Keep both warnings on and rounds at 10 to 12 minutes. Stay off the top bench. Take the watch off for steam rooms and the cold plunge, and let it cool down before you charge it. If the glass fogs, stop.
+
+<Tiles items={[
+  { pic: 'sauna', label: 'At most 12 minutes', text: 'and not on the top bench' },
+  { pic: 'cool', label: 'Cold plunge, steam room', text: 'take it off first' },
+]} />

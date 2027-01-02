@@ -2,6 +2,7 @@
 import { render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import Pic from '../../components/Pic.astro';
+import Card from '../../components/Card.astro';
 import Subscribe from '../../components/Subscribe.astro';
 import { allPosts, allProjects, when } from '../../lib/content';
 export async function getStaticPaths() {
@@ -9,6 +10,10 @@ export async function getStaticPaths() {
 }
 const { post } = Astro.props;
 const { Content } = await render(post);
+// Two more to read: first those about the same project, then the newest.
+const others = (await allPosts()).filter((p) => p.id !== post.id);
+const near = (p: (typeof others)[number]) => Object.keys(p.data.about).some((id) => id in post.data.about);
+const next = [...others.filter(near), ...others.filter((p) => !near(p))].slice(0, 2);
 const parts = (await allProjects()).filter((p) => post.data.about[p.id]);
 ---
 <Base title={post.data.title} description={post.data.line}>
@@ -21,6 +26,7 @@ const parts = (await allProjects()).filter((p) => post.data.about[p.id]);
     </header>
     <div class="prose"><Content /></div>
     {parts.length > 0 && <nav class="parts" aria-label="Projects in this post">{parts.map((p) => <a href={`/projects/${p.id}/`}><Pic name={p.data.pic} /><span><b>{p.data.name}</b>{p.data.line}</span></a>)}</nav>}
+    {next.length > 0 && <section class="next"><h2>Read next</h2><div>{next.map((p) => <Card href={`/posts/${p.id}/`} pics={p.data.pics} name={p.data.title} line={p.data.line} note={when(p.data)} />)}</div></section>}
     <Subscribe />
     <p class="back"><a href="/posts/">All posts</a></p>
   </article>
@@ -32,5 +38,6 @@ const parts = (await allProjects()).filter((p) => post.data.about[p.id]);
   time { color: var(--soft); }
   .parts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 24px 32px; max-width: 900px; margin-block: 48px; }
   .parts a { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 16px; align-items: center; color: inherit; text-decoration: none; line-height: 1.4; } .parts b { display: block; font-weight: 680; } .parts a:hover b { text-decoration: underline; }
+  .next { max-width: 900px; margin-block: 56px; } .next > div { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 32px; margin-top: 22px; }
   .back { margin-top: 32px; }
 </style>
