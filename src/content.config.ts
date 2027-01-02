@@ -37,7 +37,9 @@ const projects = defineCollection({
 
 const posts = defineCollection({
   loader: glob({ pattern: '*.mdx', base: './src/content/posts' }),
-  schema: z.object({ title: z.string(), line: z.string(), date: z.coerce.date(), draft: z.boolean().default(false), pics: z.array(z.string()) }),
+  schema: z.object({ title: z.string(), line: z.string(), date: z.coerce.date(), draft: z.boolean().default(false), pics: z.array(z.string()),
+    // The projects it is about, and the part of each project's page it belongs to.
+    about: z.partialRecord(z.string(), z.enum(['flow', 'screen', 'settings', 'text'])).default({}) }),
 });
 
 export const collections = { projects, posts };

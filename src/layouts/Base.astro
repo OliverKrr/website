@@ -41,7 +41,7 @@ const nav = [['/projects/', 'Projects'], ['/posts/', 'Posts'], ['/about/', 'Abou
     <main id="main"><slot /></main>
     <footer>
       <div class="wrap">
-        <p>Everything here is free and open source. If a piece is useful to you, you can <a href={site.kofi}>leave a tip</a>; it unlocks nothing.</p>
+        <p>{Astro.url.pathname.startsWith('/projects/pony-game') ? 'The game is free, its source is not public. Everything else here is open source.' : 'Everything here is free and open source.'} If a piece is useful to you, you can <a href={site.kofi}>leave a tip</a>; it unlocks nothing.</p>
         <nav aria-label="Footer">
           <a href={site.github}>GitHub</a><a href={site.linkedin}>LinkedIn</a><a href="/posts/#subscribe">Get new posts</a><a href="/llms.txt">For AI assistants</a><a href="/legal/">Legal notice and privacy</a>
         </nav>

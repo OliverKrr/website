@@ -1,0 +1,86 @@
+---
+// The pony game: what children do in it. How it is built and tested is a page of its own, behind.astro.
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import Base from '../../../layouts/Base.astro';
+import Flow from '../../../components/Flow.astro';
+import Phone from '../../../components/Phone.astro';
+import Pic from '../../../components/Pic.astro';
+const files = import.meta.glob<ImageMetadata>('../../../assets/shots/pony-game-*.png', { eager: true, import: 'default' });
+const shot = (n: string) => files[`../../../assets/shots/pony-game-${n}.png`];
+const play = 'https://spiel.ponyfreude.de/';
+const day = [
+  { pic: 'phone:pony-game-start', label: 'Choose a pony', text: 'Three ponies, each with a character of its own.' },
+  { pic: 'phone:pony-game-map', label: 'Visit the farm', text: 'Every place is open from the start.' },
+  { pic: 'phone:pony-game-groom', label: 'Care for it', text: 'Groom, feed, lead and ride.' },
+  { pic: 'pony', label: 'Be a pony pro', text: 'Finds and treasures stay in the album.' },
+];
+const places = [
+  ['meadow', 'The pony on its meadow beside a child', 'Watch', 'See how the pony says hello.'],
+  ['groom', 'A muddy pony at the grooming place, with three tools', 'Groom', 'Rub the mud off with a finger.'],
+  ['lead', 'The riding ground with cones and a dotted way around them', 'Lead', 'Around the cones, and the pony follows.'],
+  ['woods', 'A path through the woods with letters hidden beside it', 'Search', 'Four notes lead to a treasure.'],
+  ['ride', 'The view from the pony’s back on a path between meadows', 'Ride', 'A grown-up leads, and there is much to find.'],
+  ['feed', 'The feeding kitchen with a sack, a bowl, carrots and apples', 'Feed', 'Mix muesli or a warm mash.'],
+];
+const looks = [['spring', 'Spring'], ['summer', 'Summer'], ['autumn', 'Autumn'], ['winter', 'Winter']];
+const films = [['meadow', 'On the meadow', 'Two children braid a pony’s mane on a summer meadow'], ['disco', 'Pony disco', 'Children and ponies dance under a mirror ball'], ['christmas', 'Christmas in the stable', 'Children with a lantern visit a pony in the stable']];
+const kind = [
+  ['voice', 'It reads aloud', 'Nobody has to be able to read.'],
+  ['pony', 'Nobody can lose', 'No timer, no points, no wrong way.'],
+  ['blocks', 'Nothing to buy', 'No ads, no account.'],
+  ['phone', 'It waits', 'The round is kept on the phone.'],
+];
+---
+<Base title="Werde Pony-Profi!" description="A browser game for primary school children, in German: a day on a pony farm.">
+  <article class="wrap page">
+    <div class="head">
+      <div class="intro">
+        <h1>Werde Pony-Profi!</h1>
+        <p class="lede">“Become a pony pro!” A day on a pony farm, as a browser game for primary school children. In German.</p>
+        <div class="row"><a class="button" href={play} hreflang="de">Play it</a><a class="button plain" href="/projects/pony-game/behind/">How it is made</a></div>
+      </div>
+      <div class="three">{['start', 'map', 'groom'].map((n, i) => <Phone src={shot(n)} alt={['Start page: choose one of three ponies', 'The map of the farm with its places', 'Grooming a muddy pony'][i]} eager />)}</div>
+    </div>
+
+    <section><h2>A day on the farm</h2><Flow steps={day} /></section>
+
+    <section><h2>What children do there</h2><div class="places">{places.map(([n, alt, name, text]) => <figure><Phone src={shot(n)} alt={alt} /><figcaption><b>{name}</b>{text}</figcaption></figure>)}</div></section>
+
+    <section class="two">
+      <div><h2>Together on two phones</h2><p class="lede">One child opens a room, the other types its code. Both ponies are on both phones, and the children take turns choosing where to go.</p></div>
+      <div class="pair"><Phone src={shot('two-a')} alt="First phone: both children lead their ponies on the riding ground" /><i aria-hidden="true"></i><Phone src={shot('two-b')} alt="Second phone: the same riding ground, seen by the other child" /></div>
+    </section>
+
+    <section><h2>The farm follows the calendar</h2><p class="lede">It dresses up for Easter and Christmas too.</p><div class="looks">{looks.map(([n, name]) => <figure><span class="crop"><Image src={shot(`look-${n}`)} alt={`The map in ${name.toLowerCase()}`} width={600} /></span><figcaption><b>{name}</b></figcaption></figure>)}</div></section>
+
+    <section><h2>A cinema in the stable</h2><p class="lede">Three short films with songs about the farm.</p><div class="films">{films.map(([n, name, alt]) => <figure><Image src={shot(`film-${n}`)} alt={alt} width={800} /><figcaption><b>{name}</b></figcaption></figure>)}</div><a class="button plain" href={`${play}?ort=kino`} hreflang="de">Go to the cinema</a></section>
+
+    <section><h2>Made for children</h2><ul class="kind">{kind.map(([pic, name, text]) => <li><Pic name={pic} /><span><b>{name}</b>{text}</span></li>)}</ul></section>
+
+    <section><a class="behind" href="/projects/pony-game/behind/"><span class="tiles">{['dice', 'agent', 'check', 'release'].map((p) => <Pic name={p} />)}</span><span><b>How it is made</b>A player that plays at random, an agent that repairs, and a test version before every release.</span></a></section>
+  </article>
+</Base>
+<style>
+  .page { padding-block: clamp(14px, 2.5vw, 34px) 80px; }
+  section { margin-top: clamp(52px, 6vw, 84px); }
+  section > h2 { margin-bottom: 26px; } section > h2:has(+ .lede) { margin-bottom: 6px; } section > .lede { margin-bottom: 28px; }
+  .head { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 32px clamp(24px, 4vw, 60px); align-items: center; }
+  .intro { display: grid; gap: 16px; }
+  .three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(10px, 1.6vw, 22px); }
+  figure { margin: 0; display: grid; gap: 12px; align-content: start; } figcaption { line-height: 1.4; color: var(--soft); } b { display: block; font-weight: 680; color: var(--ink); }
+  .places { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 32px clamp(14px, 2.2vw, 30px); }
+  .two h2 { margin-bottom: 10px; }
+  .two { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 30px clamp(24px, 4vw, 60px); align-items: center; }
+  .pair { display: grid; grid-template-columns: minmax(0, 1fr) clamp(36px, 6vw, 84px) minmax(0, 1fr); align-items: center; gap: 8px; max-width: 560px; }
+  .pair i { position: relative; height: 4px; border-radius: 2px; background: var(--ink); } .pair i::before { content: ''; position: absolute; left: calc(50% - 9px); top: -7px; width: 18px; height: 18px; border-radius: 50%; background: var(--signal); box-shadow: 0 0 0 3px var(--bg); animation: talk 2.8s ease-in-out infinite alternate; }
+  @keyframes talk { from { left: 0; } to { left: calc(100% - 18px); } }
+  .looks { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px clamp(12px, 2vw, 26px); }
+  .crop { display: block; aspect-ratio: 1 / 1.25; overflow: hidden; border-radius: 18px; } .crop :global(img) { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 62%; }
+  .films { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px clamp(14px, 2.2vw, 30px); margin-bottom: 28px; } .films :global(img) { display: block; width: 100%; height: auto; border-radius: 18px; }
+  .kind { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: 24px 32px; } .kind li { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 16px; align-items: center; line-height: 1.4; }
+  .behind { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 20px clamp(20px, 4vw, 48px); align-items: center; padding: clamp(18px, 2.6vw, 32px); border-radius: 24px; background: var(--tint); color: inherit; text-decoration: none; line-height: 1.45; } .behind b { font-size: 1.25rem; margin-bottom: 4px; } .behind:hover b { text-decoration: underline; }
+  .tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+  @media (max-width: 860px) { .head, .two, .behind { grid-template-columns: minmax(0, 1fr); } .places { grid-template-columns: repeat(2, minmax(0, 1fr)); } .looks { grid-template-columns: repeat(2, minmax(0, 1fr)); } .films { grid-template-columns: minmax(0, 1fr); } }
+  @media (prefers-reduced-motion: reduce) { .pair i::before { left: calc(50% - 9px); } }
+</style>

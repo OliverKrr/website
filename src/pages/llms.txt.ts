@@ -13,6 +13,7 @@ export const GET: APIRoute = async ({ site: base }) => {
     '## Parts', '', ...projects.map((p) => `- [${p.data.name}](${at(`/projects/${p.id}.md`)}): ${p.data.line} Guide: ${p.data.docs}`), '',
     '## Which part for which wish', '', ...goals.map((g) => `- ${g.label}: ${name(g.id)}`), '',
     '## How parts connect', '', ...links.map((l) => `- ${l.of.map(name).join(' + ')}: ${l.text}`), '',
+    '## On the side', '', `- [Werde Pony-Profi!](${at('/projects/pony-game/')}): a German browser game for children, not one of the parts. How it is built and tested: ${at('/projects/pony-game/behind/')}`, '',
     '## Posts', '', ...(await allPosts()).map((p) => `- [${p.data.title}](${at(`/posts/${p.id}/`)}): ${p.data.line}`), '',
   ].join('\n');
   return new Response(text, { headers: { 'Content-Type': 'text/plain; charset=utf-8' } });

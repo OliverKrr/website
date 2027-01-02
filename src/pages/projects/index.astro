@@ -26,7 +26,7 @@ const groups = [
     ))}
     <section>
       <h2>On the side</h2>
-      <article><div><h3><a href="https://spiel.ponyfreude.de/" hreflang="de">Werde Pony-Profi!</a></h3><p>A browser game for primary school children, in German. It has nothing to do with running, and it has ponies.</p></div><div class="pony"><Pic name="pony" /></div></article>
+      <article><div><h3><a href="/projects/pony-game/">Werde Pony-Profi!</a></h3><p>A browser game for primary school children, in German. It has nothing to do with running, and it has ponies.</p></div><div class="pony"><Pic name="pony" /><Pic name="phone:pony-game-map" /><Pic name="phone:pony-game-groom" /></div></article>
     </section>
   </div>
 </Base>
@@ -39,6 +39,6 @@ const groups = [
   article p { color: var(--soft); margin-top: 6px; }
   h3 { font-size: 1.45rem; }
   h3 a { color: var(--ink); text-decoration-thickness: 3px; text-decoration-color: var(--signal); } h3 a::after { content: ''; position: absolute; inset: 0; z-index: 2; }
-  .pony { width: 130px; }
+  .pony { display: grid; grid-template-columns: repeat(3, minmax(0, 150px)); gap: 16px; }
   @media (max-width: 860px) { article { grid-template-columns: minmax(0, 1fr); } }
 </style>

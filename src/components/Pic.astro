@@ -1,10 +1,11 @@
 ---
 // One picture of the kit: a coloured tile with a drawing, a watch or a web page on it.
-// name: a drawing from src/assets/pics/, "watch:<shot>" or "page:<shot>" for a real screenshot from src/assets/shots/.
+// name: a drawing from src/assets/pics/, "watch:<shot>", "page:<shot>" or "phone:<shot>" for a real screenshot from src/assets/shots/.
 // Drawings, screenshots and colours are copies; their originals are kept elsewhere (CLAUDE.md, "The pictures").
 import { Image } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
 import Watch from './Watch.astro';
+import Phone from './Phone.astro';
 interface Props { name: string; eager?: boolean }
 const { name, eager } = Astro.props;
 const drawings = import.meta.glob<string>('../assets/pics/*.svg', { eager: true, query: '?raw', import: 'default' });
@@ -13,11 +14,12 @@ const [kind, shot] = name.split(':');
 const src = shot ? shots[`../assets/shots/${shot}.png`] : undefined;
 const svg = shot ? undefined : drawings[`../assets/pics/${kind}.svg`];
 if (!src && !svg) throw new Error(`No such picture: ${name}`);
-const app = shot?.match(/^(coach-glance|voice-notes|run-cockpit|sauna-cockpit|coaching-mcp|hevy2garmin)/)?.[1];
+const app = shot?.match(/^(coach-glance|voice-notes|run-cockpit|sauna-cockpit|coaching-mcp|hevy2garmin|pony-game)/)?.[1];
 ---
 <span class:list={['pic', kind]} data-tile={svg?.match(/data-tile="(\w+)"/)?.[1]} data-shot={app} aria-hidden="true">
   {kind === 'watch' && <Watch src={src!} alt="" eager={eager} />}
   {kind === 'page' && <span class="frame"><i></i><Image src={src!} alt="" width={700} loading={eager ? 'eager' : 'lazy'} /></span>}
+  {kind === 'phone' && src && <Phone src={src} alt="" eager={eager} />}
   {svg && <Fragment set:html={svg} />}
 </span>
 <style>
@@ -25,6 +27,7 @@ const app = shot?.match(/^(coach-glance|voice-notes|run-cockpit|sauna-cockpit|co
   .pic > :global(svg) { width: 88%; height: 88%; }
   .run > :global(svg) { width: 100%; height: 100%; }
   .pic :global(.watch) { width: 66%; }
+  .pic :global(.phone) { width: 44%; }
   .frame { align-self: end; width: 84%; height: 82%; overflow: hidden; background: #fff; border-radius: 10px 10px 0 0; }
   .frame i { display: block; height: 14px; background: radial-gradient(circle, var(--signal) 3px, transparent 3.5px) 6px 0 / 12px 14px no-repeat, radial-gradient(circle, var(--sun) 3px, transparent 3.5px) 18px 0 / 12px 14px no-repeat, var(--navy); }
   .frame :global(img) { display: block; width: 100%; height: calc(100% - 14px); object-fit: cover; object-position: top; }

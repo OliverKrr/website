@@ -8,7 +8,8 @@ import Watch from '../../components/Watch.astro';
 import Pic from '../../components/Pic.astro';
 import Screen from '../../components/Screen.astro';
 import Figure from '../../components/Figure.astro';
-import { allProjects, ask, rich } from '../../lib/content';
+import Card from '../../components/Card.astro';
+import { allPosts, allProjects, ask, rich, when } from '../../lib/content';
 export async function getStaticPaths() {
   return (await allProjects()).map((project) => ({ params: { id: project.id }, props: { project } }));
 }
@@ -17,6 +18,8 @@ const { project } = Astro.props;
 const icon = icons[`../../assets/icons/${project.id}.svg`]?.src;
 const d = project.data;
 const { Content } = await render(project);
+const posts = (await allPosts()).filter((p) => p.data.about[project.id]);
+const at = (part: string) => posts.filter((p) => p.data.about[project.id] === part);
 const all = Object.fromEntries((await allProjects()).map((p) => [p.id, p.data]));
 ---
 <Base title={d.name} description={d.line} markdown={`/projects/${project.id}.md`}>
@@ -49,9 +52,9 @@ Today: Sat 2026-10-17, 09:30 (Europe/Berlin)
 ...`}</pre>}
     </div>
 
-    <section><h2>How it works</h2><Flow steps={d.flow} /></section>
+    <section><h2>How it works</h2><Flow steps={d.flow} />{at('flow').map((p) => <p class="read">Read more: <a href={`/posts/${p.id}/`}>{p.data.title}</a></p>)}</section>
 
-    {d.screens.length > 0 && <section id="screen"><h2>What you see</h2><div class="screens">{d.screens.map((s) => <Screen {...s} />)}</div></section>}
+    {d.screens.length > 0 && <section id="screen"><h2>What you see</h2><div class="screens">{d.screens.map((s) => <Screen {...s} />)}</div>{at('screen').map((p) => <p class="read">Read more: <a href={`/posts/${p.id}/`}>{p.data.title}</a></p>)}</section>}
 
     {d.gallery.length > 0 && <section><h2>{d.screens.length > 0 ? 'More screens' : 'Pictures'}</h2><div class="gallery">{d.gallery.map((s) => <figure>{s.src.width === s.src.height ? <Watch src={s.src} alt={s.alt} /> : <Image src={s.src} alt={s.alt} width={640} />}<figcaption set:html={rich(s.text)} /></figure>)}</div></section>}
 
@@ -69,10 +72,11 @@ Today: Sat 2026-10-17, 09:30 (Europe/Berlin)
     {d.settings.length > 0 && <section id="settings">
       <h2>Settings</h2><p class="lede">{d.where}</p>
       <div class="settings">{d.settings.map((s) => <div class="setting"><div><h3>{s.name}</h3><p class="std">Default: <b>{s.default}</b></p></div><div><p>{s.text}</p>{s.figure && <Figure name={s.figure} />}</div></div>)}</div>
+      {at('settings').map((p) => <p class="read">Read more: <a href={`/posts/${p.id}/`}>{p.data.title}</a></p>)}
     </section>}
 
     <div class="cols" id="setup">
-      <div class="prose"><Content /></div>
+      <div class="prose"><Content />{at('text').map((p) => <p class="read">Read more: <a href={`/posts/${p.id}/`}>{p.data.title}</a></p>)}</div>
       <aside>
         <section><h2>What you need</h2><ul>{d.needs.map((n) => <li set:html={rich(n)} />)}</ul></section>
         <section><h2>Let your assistant help</h2><p>Paste this into Claude, ChatGPT or another assistant that can open links.</p><pre tabindex="0">{ask(d)}</pre></section>
@@ -80,6 +84,8 @@ Today: Sat 2026-10-17, 09:30 (Europe/Berlin)
     </div>
 
     {d.shape === 'page' && d.shots.length > 1 && <div class="more">{d.shots.slice(1).map((s) => <Image src={s.src} alt={s.alt} width={800} />)}</div>}
+
+    {posts.length > 0 && <section id="posts"><h2>{posts.length > 1 ? 'Posts about it' : 'A post about it'}</h2><div class="posts">{posts.map((p) => <Card href={`/posts/${p.id}/`} pics={p.data.pics} name={p.data.title} line={p.data.line} note={when(p.data)} />)}</div></section>}
 
     {d.goesWith.length > 0 && <section><h2>Goes well with</h2><ul class="with">{d.goesWith.map((w) => <li><a href={`/projects/${w.id}/`}><Pic name={all[w.id].pic} /><span><b>{all[w.id].name}</b>{w.why}</span></a></li>)}</ul></section>}
   </article>
@@ -117,6 +123,8 @@ Today: Sat 2026-10-17, 09:30 (Europe/Berlin)
   aside pre { white-space: pre-wrap; overflow-wrap: anywhere; background: var(--tint); border-radius: 14px; padding: 14px 16px; margin: 12px 0 0; font-size: 0.86rem; line-height: 1.55; }
   .with { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 24px 32px; }
   .with a { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 16px; align-items: center; color: inherit; text-decoration: none; line-height: 1.4; } .with b { display: block; font-weight: 680; } .with a:hover b { text-decoration: underline; }
+  .read { margin-top: 30px; font-weight: 560; }
+  .posts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 360px)); gap: 32px clamp(16px, 2.4vw, 32px); }
   .more { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 24px; margin-top: 56px; }
   .more img { border-radius: 18px; border: 1px solid var(--line); }
   @media (max-width: 720px) { .ranges { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

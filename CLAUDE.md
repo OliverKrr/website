@@ -17,8 +17,10 @@ customer context. `just ci` catches addresses, not meaning.
 | --- | --- |
 | A project page | `src/content/projects/<id>.md`; the frontmatter is checked by `src/content.config.ts` |
 | A post | `src/content/posts/<id>.mdx`; the newest three stand on the start page |
+| Which projects a post is about | `about` in its frontmatter: `{ <project>: flow, screen, settings or text }`. The project page links the post in that section and shows its card at the end |
+| The pony game | `src/pages/projects/pony-game/`: what children do, and `behind.astro` how it is made. Not one of the parts, so it is not in `src/content/projects/`. Its source is private: say what it does, never where it runs |
 | The lap on the start page | `src/data/lap.ts`, drawn by `src/components/Flow.astro` like every other flow |
-| The pictures | `src/components/Pic.astro`: one drawing per thing (agent, calendar, mail …), or a real screenshot as `watch:<shot>` / `page:<shot>` |
+| The pictures | `src/components/Pic.astro`: one drawing per thing (agent, calendar, mail …), or a real screenshot as `watch:<shot>` / `page:<shot>` / `phone:<shot>` |
 | A watch app's screen guide, buttons and settings | the frontmatter of its page; the pictures of what a setting does are in `src/components/Figure.astro` |
 | The picker "Take only the parts you need" | `src/data/kit.ts`: wishes, and how two parts connect |
 | Colours, type, buttons | `src/styles/global.css` |

@@ -1,0 +1,108 @@
+---
+// How the pony game is built, tested, repaired and released. The numbers come from the game's own repo.
+import { Image } from 'astro:assets';
+import Base from '../../../layouts/Base.astro';
+import Flow from '../../../components/Flow.astro';
+import Toc from '../../../components/Toc.astro';
+import disco from '../../../assets/shots/pony-game-film-disco.png';
+const toc = [
+  { id: 'release', label: 'To every phone', short: 'Release' },
+  { id: 'player', label: 'The random player', short: 'Player' },
+  { id: 'sizes', label: 'Screen sizes', short: 'Sizes' },
+  { id: 'two', label: 'Two phones', short: 'Together' },
+  { id: 'voices', label: 'Voices and films', short: 'Voices' },
+];
+// The sizes the check walks through, in CSS pixels: phones, tablets and a laptop, unfolded phones.
+const sizes = [
+  ['Phones', 'sky', [[320, 568], [360, 560], [360, 640], [390, 664], [390, 844], [412, 915], [568, 320], [640, 300], [667, 331], [844, 390], [915, 412]]],
+  ['Tablets and a laptop', 'mint', [[768, 1024], [820, 1180], [1024, 768], [1280, 800], [1211, 908]]],
+  ['Unfolded phones', 'sun', [[700, 750], [750, 700], [841, 730], [850, 900]]],
+] as const;
+const times = [['found by the random player', 50, 'sky'], ['cause', 71, 'sun'], ['repair, reviewed', 81, 'mint']] as const;
+---
+<Base title="How the pony game is made" description="Tests, a player that plays at random, repairs by an agent, and a test version before every release.">
+  <Toc items={toc} />
+  <article class="wrap page">
+    <p class="up"><a href="/projects/pony-game/">Werde Pony-Profi!</a></p>
+    <h1>How the pony game is made</h1>
+    <p class="lede">One web page, drawn and played by code. Most of the work is making sure that no child gets stuck.</p>
+
+    <section id="release"><h2>From a change to every phone</h2>
+      <Flow steps={[
+        { pic: 'blocks', label: 'A change', gives: 'a build', text: 'A new place, a sentence, a repair.' },
+        { pic: 'check', label: 'All checks', gives: 'if all pass', text: 'They play the game in a real browser.' },
+        { pic: 'phone', label: 'Test version', gives: 'my yes', text: 'On a link of its own, tried on a real phone.' },
+        { pic: 'release', label: 'Public', text: 'A numbered release. The one before is one step away.' },
+      ]} />
+      <p class="note">A game that is open gets a quiet hint about a new version. Nobody is thrown out of a round.</p>
+    </section>
+
+    <section id="player"><h2>A player nobody can predict</h2>
+      <p class="lede">Written tests tap what their author expects. Children do not. So a program taps at random, alone and on two phones, and checks the rules after every picture. Half an hour in four browsers after every test version.</p>
+      <Flow steps={[
+        { pic: 'dice', label: 'Plays at random', gives: 'the steps', text: 'Finds a place where nothing goes on.' },
+        { pic: 'agent', label: 'An agent repairs', gives: 'a small change', text: 'It may change the game, not what it teaches.' },
+        { pic: 'check', label: 'A second look', gives: 'all green', text: 'Another agent reviews, then every check runs.' },
+        { pic: 'phone', label: 'Test version', text: 'Going public stays a person’s decision.' },
+      ]} />
+      <div class="fact">
+        <h3>A fault planted on purpose</h3>
+        <div class="bar">{times.map(([name, s, tile]) => <span style={`flex:${s};background:var(--${tile})`}><b>{s} s</b>{name}</span>)}</div>
+        <p>That was the rehearsal before the agent was allowed to repair alone.</p>
+      </div>
+      <div class="fact">
+        <h3>A fault no test had seen</h3>
+        <p>On its first evening it found a moment in which two phones waited for each other. Three hits in about 4,100 rounds. The written test had passed every time, because it pauses between its taps.</p>
+      </div>
+      <p class="note">Every fault becomes a test first. It has to fail on the old version, or it proves nothing.</p>
+    </section>
+
+    <section id="sizes"><h2>Twenty screens, to scale</h2>
+      <p class="lede">On each one a check measures every place: is the button on the screen, large enough, and not covered?</p>
+      <div class="sizes">{sizes.map(([name, tile, list]) => <div><div class="screens">{list.map(([w, h]) => <i style={`--w:${w};--h:${h};background:var(--${tile})`} title={`${w} × ${h}`}></i>)}</div><p>{name}</p></div>)}</div>
+      <p class="note">Seven more stand for the game on the home screen, with notch and home bar.</p>
+    </section>
+
+    <section id="two"><h2>Two phones, one farm</h2>
+      <Flow steps={[
+        { pic: 'phone', label: 'One child', gives: 'moves', text: 'Opens a room with a short code.' },
+        { pic: 'server', label: 'A small relay', gives: 'moves', text: 'Passes on moves within fixed limits. No chat.' },
+        { pic: 'phone', label: 'The other child', text: 'Sees the same farm.' },
+      ]} />
+      <p class="note">If the line drops, a grown-up from the farm steps in and the round goes on. When the phone comes back, so does the child.</p>
+    </section>
+
+    <section id="voices"><h2>Voices</h2>
+      <p class="lede">More than 300 short recordings, so that a child who cannot read can play alone.</p>
+      <Flow steps={[
+        { pic: 'file', label: 'A sentence', gives: 'text', text: 'Short, and true for the real ponies.' },
+        { pic: 'voice', label: 'An AI voice speaks', gives: 'sound', text: 'One voice for each person on the farm.' },
+        { pic: 'transcribe', label: 'A program listens', gives: 'text again', text: 'Is that what it should say?' },
+        { pic: 'check', label: 'A person listens', text: 'Names like “Sveina” need an ear.' },
+      ]} />
+      <p class="note">The game says that its voices are made with AI, on the first page.</p>
+    </section>
+
+    <section><h2>Films</h2>
+      <div class="film"><Image src={disco} alt="Children and ponies dance under a mirror ball" width={900} /><div><p>The songs were made with AI. The pictures were not: a program draws every frame, ponies, children and light included.</p><p>So a halter in the wrong colour is changed in the code, and the film is drawn again.</p><a class="button plain" href="https://spiel.ponyfreude.de/?ort=kino" hreflang="de">Watch them in the stable</a></div></div>
+    </section>
+
+    <section><h2>What it does not know</h2>
+      <p class="lede">Who plays. It counts how often a place was opened and finished, never by whom, and not at all if the browser asks not to be tracked. That is enough to see which place children overlook.</p>
+    </section>
+  </article>
+</Base>
+<style>
+  .page { padding-bottom: 80px; }
+  .up { font-weight: 560; margin-bottom: 10px; } h1 + .lede { margin-top: 12px; }
+  section { margin-top: clamp(56px, 7vw, 92px); }
+  section > h2 { margin-bottom: 26px; } section > h2:has(+ .lede) { margin-bottom: 8px; } section > .lede { margin-bottom: 32px; }
+  .note { margin-top: 30px; max-width: 62ch; color: var(--soft); }
+  .fact { margin-top: 44px; max-width: 820px; } .fact p { margin-top: 10px; max-width: 62ch; }
+  .bar { display: flex; gap: 4px; margin-top: 14px; } .bar span { min-height: 76px; padding: 8px 12px; border-radius: 12px; color: var(--navy); line-height: 1.25; font-size: 0.95rem; display: grid; align-content: center; } .bar b { font-size: 1.3rem; }
+  .sizes { display: flex; flex-wrap: wrap; gap: 34px clamp(28px, 5vw, 64px); } .sizes p { margin-top: 12px; font-weight: 560; }
+  .screens { --k: 0.1px; display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px; } .screens i { width: calc(var(--w) * var(--k)); height: calc(var(--h) * var(--k)); border-radius: 6px; border: 3px solid var(--navy); box-sizing: content-box; }
+  @media (prefers-color-scheme: dark) { .screens i { border-color: var(--ink); } }
+  .film { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 26px clamp(24px, 4vw, 56px); align-items: center; } .film :global(img) { display: block; width: 100%; height: auto; border-radius: 18px; } .film p + p, .film .button { margin-top: 16px; }
+  @media (max-width: 860px) { .film { grid-template-columns: minmax(0, 1fr); } .screens { --k: 0.085px; } }
+</style>
